@@ -36,30 +36,12 @@ import './components/Tooltip.css';
   }
 })();
 
-// 检查是否首次访问
-const HAS_SEEN_WELCOME = 'wmsui-welcomed';
 
-function Main() {
-  const [showWelcome, setShowWelcome] = React.useState(
-    !localStorage.getItem(HAS_SEEN_WELCOME)
-  );
-
-  const handleWelcomeDone = () => {
-    localStorage.setItem(HAS_SEEN_WELCOME, 'true');
-    setShowWelcome(false);
-  };
-
-  if (showWelcome) {
-    return <WelcomeScreen onDone={handleWelcomeDone} />;
-  }
-
-  return <App />;
-}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
-      <Main />
+      <WelcomeScreen ><App /></WelcomeScreen>
     </BrowserRouter>
   </React.StrictMode>
 );

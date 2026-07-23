@@ -315,7 +315,7 @@ export default function App() {
   return (
     <Routes>
       {/* 组件页 */}
-      <Route path="/" element={
+      <Route path="/ui" element={
         <div className="demo-page">
           <Navbar sections={SECTIONS} onSectionClick={handleSectionClick} />
 
