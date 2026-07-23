@@ -1,5 +1,5 @@
-import Loading from '../Loading';
-import ComponentShowcase from '../ComponentShowcase';
+import Loading from '../feedback/Loading';
+import ComponentShowcase from '../common/ComponentShowcase';
 
 export default function LoadingSection() {
   return (

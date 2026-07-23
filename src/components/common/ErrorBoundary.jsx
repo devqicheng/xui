@@ -1,5 +1,5 @@
 import { Component } from 'react';
-import { reportError } from '../utils/errorHandler';
+import { reportError } from '../../utils/errorHandler';
 import './ErrorBoundary.css';
 
 // ============== ErrorBoundary Props ==============

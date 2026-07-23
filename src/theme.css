@@ -125,6 +125,7 @@ button, input { font-family: inherit; }
   display: flex;
   flex-direction: column;
   background: var(--bg);
+  width: 100%;
 }
 .demo-main {
   display: flex;
@@ -139,7 +140,7 @@ button, input { font-family: inherit; }
 .demo-content {
   flex: 1;
   min-width: 0;
-  padding: 32px 0 80px;
+  padding: 60px 0 80px;
 }
 .demo-section {
   margin-bottom: 64px;

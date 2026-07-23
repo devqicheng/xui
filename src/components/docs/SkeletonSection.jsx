@@ -1,5 +1,5 @@
-import Skeleton, { SkeletonCard, SkeletonAvatar, SkeletonTable } from '../Skeleton';
-import ComponentShowcase from '../ComponentShowcase';
+import Skeleton, { SkeletonCard, SkeletonAvatar, SkeletonTable } from '../feedback/Skeleton';
+import ComponentShowcase from '../common/ComponentShowcase';
 
 export default function SkeletonSection() {
   return (

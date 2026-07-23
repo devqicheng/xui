@@ -1,5 +1,5 @@
-import Breadcrumb from '../Breadcrumb';
-import ComponentShowcase from '../ComponentShowcase';
+import Breadcrumb from '../navigation/Breadcrumb';
+import ComponentShowcase from '../common/ComponentShowcase';
 
 const NAV_ITEMS = [
   { label: '首页', href: '/' },

@@ -116,20 +116,21 @@ function markReported(errorHash) {
 
 // ============== 开发环境日志 ==============
 function logToDev(errorInfo) {
-  const logLine = `[${errorInfo.timestamp}] ${errorInfo.level.toUpperCase()} [${errorInfo.type}]\n${errorInfo.message}\n${errorInfo.stack || ''}\n`;
-  
   console.group(`🚨 ${errorInfo.type}: ${errorInfo.message}`);
   console.error('Error:', errorInfo.message);
   console.error('Stack:', errorInfo.stack);
   console.error('Details:', errorInfo);
   console.groupEnd();
   
-  // 输出到文件（Vite 插件会拦截这个）
+  // 发送到 Vite 插件写入文件
   if (typeof window !== 'undefined') {
-    // 创建自定义事件，开发时 Vite 插件监听
-    window.dispatchEvent(new CustomEvent('__error_log__', { 
-      detail: errorInfo 
-    }));
+    fetch('/__error_log__', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(errorInfo),
+    }).catch(() => {
+      // 静默失败，不影响正常流程
+    });
   }
 }
 

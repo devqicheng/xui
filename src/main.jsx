@@ -3,31 +3,34 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import App from './App';
 import Home from './pages/Home';
-import UIGallery from './pages/ui-gallery/UIGallery';
-import WelcomeScreen from './components/WelcomeScreen';
-import ErrorBoundary from './components/ErrorBoundary';
+import UIGallery from './pages/UIGallery';
+import Design from './pages/Design';
+import WelcomeScreen from './components/common/WelcomeScreen';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import { ModalProvider } from './context/ModalContext';
 import { initErrorReporter } from './utils/errorHandler';
 import './theme.css';
+import './styles/layout.css';
 import './App.css';
-import './components/button.css';
-import './components/input.css';
-import './components/card.css';
-import './components/badge.css';
-import './components/toggle.css';
-import './components/progress.css';
-import './components/segment.css';
-import './components/Loading.css';
-import './components/Skeleton.css';
-import './components/ComponentShowcase.css';
-import './components/Navbar.css';
-import './components/Breadcrumb.css';
-import './components/Avatar.css';
-import './components/Table.css';
-import './components/Divider.css';
-import './components/Tooltip.css';
-import './components/Modal.css';
-import './components/ErrorBoundary.css';
+import './pages/home.css';
+import './components/common/button.css';
+import './components/data-entry/input.css';
+import './components/layout/card.css';
+import './components/data-display/badge.css';
+import './components/data-entry/toggle.css';
+import './components/feedback/progress.css';
+import './components/navigation/segment.css';
+import './components/feedback/Loading.css';
+import './components/feedback/Skeleton.css';
+import './components/common/ComponentShowcase.css';
+import './components/common/Navbar.css';
+import './components/navigation/Breadcrumb.css';
+import './components/data-display/Avatar.css';
+import './components/data-display/Table.css';
+import './components/layout/Divider.css';
+import './components/feedback/Tooltip.css';
+import './components/feedback/Modal.css';
+import './components/common/ErrorBoundary.css';
 
 // ============== 初始化错误捕获 ==============
 initErrorReporter({
@@ -62,6 +65,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/" element={<App />}>
               <Route index element={<Home />} />
               <Route path="coms" element={<UIGallery />} />
+              <Route path="design" element={<Design />} />
             </Route>
           </Routes>
         </ErrorBoundary>

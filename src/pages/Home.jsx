@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CATEGORIES, SECTIONS, SECTION_DESCS } from '../config/sections.jsx';
+import './home.css';
 
 // Category icons
 const CAT_ICONS = {

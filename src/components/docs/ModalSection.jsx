@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import Modal, { Alert, Confirm } from '../Modal';
-import ComponentShowcase from '../ComponentShowcase';
+import Modal, { Alert, Confirm } from '../feedback/Modal';
+import ComponentShowcase from '../common/ComponentShowcase';
 import { useModal, MODAL_TYPES } from '../../context/ModalContext';
 
 export default function ModalSection() {

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import DocRenderer, { parseTableOfContents, docStyles } from '../DocRenderer';
+import DocRenderer, { parseTableOfContents, docStyles } from '../common/DocRenderer';
 
 /**
  * 通用文档组件 - 支持 Demo/Docs 切换

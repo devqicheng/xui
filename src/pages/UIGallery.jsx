@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { useNavigate } from 'react-router-dom';
-import SectionSkeleton from '../../components/SectionSkeleton';
-import { CATEGORIES, SECTIONS, getDesc } from '../../config/sections.jsx';
-import { useLazySections, SECTION_COMPONENTS } from '../../hooks/useLazySections';
+import SectionSkeleton from '../components/feedback/SectionSkeleton';
+import { CATEGORIES, SECTIONS, getDesc } from '../config/sections.jsx';
+import { useLazySections, SECTION_COMPONENTS } from '../hooks/useLazySections';
 
 // ============== Sub-components ==============
 

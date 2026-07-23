@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback, useRef, forwardRef } from 'react';
-import Modal, { Alert, Confirm, MODAL_TYPES } from '../components/Modal';
+import Modal, { Alert, Confirm, MODAL_TYPES } from '../components/feedback/Modal';
 
 // ============== Context ==============
 const ModalContext = createContext(null);

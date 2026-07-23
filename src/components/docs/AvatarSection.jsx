@@ -1,5 +1,5 @@
-import Avatar, { AvatarGroup } from '../Avatar';
-import ComponentShowcase from '../ComponentShowcase';
+import Avatar, { AvatarGroup } from '../data-display/Avatar';
+import ComponentShowcase from '../common/ComponentShowcase';
 
 export default function AvatarSection() {
   return (
