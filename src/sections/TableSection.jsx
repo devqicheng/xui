@@ -9,7 +9,7 @@ const COLUMNS = [
     <Badge variant={val === '管理员' ? 'accent' : 'default'}>{val}</Badge>
   )},
   { title: '状态', dataIndex: 'status', render: (val) => (
-    <Badge variant={val === '活跃' ? 'success' : 'default'} dot>{val}</Badge>
+    <Badge variant={val === '活跃' ? 'success' : 'default'} >{val}</Badge>
   )},
 ];
 

@@ -2,3 +2,7 @@
 /node_modules
 *.cjs
 *lock.json
+
+# 开发环境日志
+/logs
+*.log

@@ -1,0 +1,54 @@
+.section-skeleton-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+.section-skeleton-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.skeleton-btn {
+  height: 36px;
+  width: 90px;
+  border-radius: var(--radius-md);
+  background: var(--skeleton-shimmer, linear-gradient(90deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.06) 100%));
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+.skeleton-btn--accent {
+  background: linear-gradient(90deg, rgba(34,211,238,0.08) 0%, rgba(34,211,238,0.15) 50%, rgba(34,211,238,0.08) 100%);
+  background-size: 200% 100%;
+}
+.section-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+.skeleton-card-preset {
+  background: var(--card-hover);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.skeleton-card-img {
+  height: 100px;
+  width: 100%;
+  border-radius: 0;
+}
+.skeleton-card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skeleton-txt {
+  height: 12px;
+  border-radius: 6px;
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

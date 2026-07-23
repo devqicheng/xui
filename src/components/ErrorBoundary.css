@@ -1,0 +1,125 @@
+/* ErrorBoundary 样式 */
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 24px;
+  background: var(--bg2, #1a1a2e);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-lg);
+  margin: 16px 0;
+}
+
+.error-boundary-inner {
+  text-align: center;
+  max-width: 400px;
+}
+
+.error-boundary-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.error-boundary-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text, #fff);
+  margin: 0 0 8px 0;
+}
+
+.error-boundary-message {
+  font-size: 14px;
+  color: var(--muted, #888);
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+.error-boundary-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.error-boundary-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.error-boundary-btn--reload {
+  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 100%);
+  color: #fff;
+}
+
+.error-boundary-btn--reload:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(34, 211, 238, 0.35);
+}
+
+.error-boundary-btn--dismiss {
+  background: var(--card-hover, rgba(255, 255, 255, 0.08));
+  color: var(--text, #fff);
+  border: 1px solid var(--card-border, rgba(255, 255, 255, 0.1));
+}
+
+.error-boundary-btn--dismiss:hover {
+  background: var(--card, rgba(255, 255, 255, 0.12));
+}
+
+.error-boundary-stack {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.error-boundary-stack summary {
+  font-size: 12px;
+  color: var(--muted, #888);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.error-boundary-stack pre {
+  font-size: 11px;
+  color: var(--text2, #999);
+  background: var(--bg3, rgba(0, 0, 0, 0.2));
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Section 级错误回退 */
+.section-error-fallback {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--bg2, #1a1a2e);
+  border: 1px dashed var(--card-border, rgba(255, 255, 255, 0.2));
+  border-radius: var(--radius-lg);
+  color: var(--muted, #888);
+}
+
+/* Light theme */
+.theme-light .error-boundary {
+  background: #f5f5f5;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.theme-light .error-boundary-title {
+  color: #333;
+}
+
+.theme-light .error-boundary-btn--dismiss {
+  background: #e0e0e0;
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.theme-light .error-boundary-stack pre {
+  background: rgba(0, 0, 0, 0.05);
+}
