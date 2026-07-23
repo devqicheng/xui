@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import Modal, { Alert, Confirm } from '../components/Modal';
-import ComponentShowcase from '../components/ComponentShowcase';
-import { useModal, MODAL_TYPES } from '../context/ModalContext';
+import Modal, { Alert, Confirm } from '../Modal';
+import ComponentShowcase from '../ComponentShowcase';
+import { useModal, MODAL_TYPES } from '../../context/ModalContext';
 
 export default function ModalSection() {
   const [basicOpen, setBasicOpen] = useState(false);

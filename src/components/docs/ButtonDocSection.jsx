@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import ComponentShowcase from '../components/ComponentShowcase';
-import DocRenderer, { parseTableOfContents, docStyles } from '../components/DocRenderer';
+import ComponentShowcase from '../ComponentShowcase';
+import DocRenderer, { parseTableOfContents, docStyles } from '../DocRenderer';
 import ButtonSection from './ButtonSection';
 
 export default function ButtonDocSection({ title, desc }) {

@@ -1,6 +1,6 @@
-import Table from '../components/Table';
-import Badge from '../components/Badge';
-import ComponentShowcase from '../components/ComponentShowcase';
+import Table from '../Table';
+import Badge from '../Badge';
+import ComponentShowcase from '../ComponentShowcase';
 
 const COLUMNS = [
   { title: '姓名', dataIndex: 'name' },

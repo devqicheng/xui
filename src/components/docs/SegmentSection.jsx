@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ComponentShowcase from '../components/ComponentShowcase';
+import ComponentShowcase from '../ComponentShowcase';
 
 export default function SegmentSection({ title, desc }) {
   const [v1, setV1] = useState(0);

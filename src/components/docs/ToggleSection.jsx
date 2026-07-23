@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ComponentShowcase from '../components/ComponentShowcase';
+import ComponentShowcase from '../ComponentShowcase';
 
 export default function ToggleSection({ title, desc }) {
   const [switches, setSwitches] = useState({ sm: true, md: false, lg: true });

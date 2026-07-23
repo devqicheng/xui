@@ -1,5 +1,5 @@
-import Tooltip from '../components/Tooltip';
-import ComponentShowcase from '../components/ComponentShowcase';
+import Tooltip from '../Tooltip';
+import ComponentShowcase from '../ComponentShowcase';
 
 export default function TooltipSection() {
   return (

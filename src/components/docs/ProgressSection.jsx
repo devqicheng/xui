@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import ComponentShowcase from '../components/ComponentShowcase';
+import ComponentShowcase from '../ComponentShowcase';
 
 export default function ProgressSection({ title, desc }) {
   const [pct, setPct] = useState(68);

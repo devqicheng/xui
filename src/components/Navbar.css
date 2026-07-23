@@ -32,8 +32,14 @@
   max-width: 1440px; margin: 0 auto;
   padding: 0 24px;
   height: 60px;
-  display: flex; align-items: center; gap: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
+
+/* 三段式布局 */
+.navbar-group { display: flex; align-items: center; gap: 16px; }
+.navbar-group--left { flex-shrink: 0; }
+.navbar-group--center { flex: 1; }
+.navbar-group--right { flex-shrink: 0; gap: 4px; }
 
 /* Brand */
 .navbar-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -89,7 +95,7 @@
 .navbar-search-input::placeholder { color: rgba(255, 255, 255, 0.6); }
 
 /* Nav links */
-.navbar-links { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
+.navbar-links { display: flex; gap: 4px; align-items: center; }
 .navbar-link {
   padding: 6px 12px; border-radius: var(--radius-sm);
   font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, 0.85);

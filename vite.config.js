@@ -1,4 +1,4 @@
-import { vitePlugin as vuePlugin } from '@vitejs/plugin-vue';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import fs from 'fs';
 import path from 'path';
@@ -66,13 +66,13 @@ function errorLoggerPlugin() {
 // ============== Vite 配置 ==============
 export default defineConfig({
   plugins: [
-    vuePlugin(),
+    react(),
     errorLoggerPlugin(),
   ],
   
   // 开发服务器配置
   server: {
-    port: 5173,
+    port: 3000,
     host: true,
   },
   

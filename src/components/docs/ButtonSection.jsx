@@ -1,4 +1,4 @@
-import ComponentShowcase from '../components/ComponentShowcase';
+import ComponentShowcase from '../ComponentShowcase';
 
 const BUTTONS = [
   {

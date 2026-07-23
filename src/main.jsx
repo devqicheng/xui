@@ -1,20 +1,22 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import App from './App';
+import Home from './pages/Home';
+import UIGallery from './pages/ui-gallery/UIGallery';
 import WelcomeScreen from './components/WelcomeScreen';
 import ErrorBoundary from './components/ErrorBoundary';
 import { ModalProvider } from './context/ModalContext';
 import { initErrorReporter } from './utils/errorHandler';
 import './theme.css';
 import './App.css';
-import './styles/button.css';
-import './styles/input.css';
-import './styles/card.css';
-import './styles/badge.css';
-import './styles/toggle.css';
-import './styles/progress.css';
-import './styles/segment.css';
+import './components/button.css';
+import './components/input.css';
+import './components/card.css';
+import './components/badge.css';
+import './components/toggle.css';
+import './components/progress.css';
+import './components/segment.css';
 import './components/Loading.css';
 import './components/Skeleton.css';
 import './components/ComponentShowcase.css';
@@ -55,8 +57,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <ModalProvider>
         <ErrorBoundary level="page">
-          <WelcomeScreen/> 
-          <App />
+          <WelcomeScreen />
+          <Routes>
+            <Route path="/" element={<App />}>
+              <Route index element={<Home />} />
+              <Route path="coms" element={<UIGallery />} />
+            </Route>
+          </Routes>
         </ErrorBoundary>
       </ModalProvider>
     </BrowserRouter>

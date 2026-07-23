@@ -1,5 +1,5 @@
-import Icon, { ICON_NAMES } from '../components/Icon';
-import ComponentShowcase from '../components/ComponentShowcase';
+import Icon, { ICON_NAMES } from '../Icon';
+import ComponentShowcase from '../ComponentShowcase';
 
 // 分组图标
 const ICON_GROUPS = {

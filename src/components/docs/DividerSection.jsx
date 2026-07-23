@@ -1,5 +1,5 @@
-import Divider from '../components/Divider';
-import ComponentShowcase from '../components/ComponentShowcase';
+import Divider from '../Divider';
+import ComponentShowcase from '../ComponentShowcase';
 
 export default function DividerSection() {
   return (
