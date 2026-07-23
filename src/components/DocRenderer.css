@@ -1,0 +1,127 @@
+/* DocRenderer 语法高亮样式 - 使用 Prism 主题 */
+.doc-content .token.comment,
+.doc-content .token.prolog,
+.doc-content .token.doctype,
+.doc-content .token.cdata {
+  color: #6a737d;
+}
+
+.doc-content .token.punctuation {
+  color: #e1e4e8;
+}
+
+.doc-content .token.property,
+.doc-content .token.tag,
+.doc-content .token.boolean,
+.doc-content .token.number,
+.doc-content .token.constant,
+.doc-content .token.symbol,
+.doc-content .token.deleted {
+  color: #79b8ff;
+}
+
+.doc-content .token.selector,
+.doc-content .token.attr-name,
+.doc-content .token.string,
+.doc-content .token.char,
+.doc-content .token.builtin,
+.doc-content .token.inserted {
+  color: #9ecbff;
+}
+
+.doc-content .token.operator,
+.doc-content .token.entity,
+.doc-content .token.url,
+.doc-content .language-css .token.string,
+.doc-content .style .token.string {
+  color: #79b8ff;
+}
+
+.doc-content .token.atrule,
+.doc-content .token.attr-value,
+.doc-content .token.keyword {
+  color: #f97583;
+}
+
+.doc-content .token.function,
+.doc-content .token.class-name {
+  color: #b392f0;
+}
+
+.doc-content .token.regex,
+.doc-content .token.important,
+.doc-content .token.variable {
+  color: #ffab70;
+}
+
+/* 深色主题适配 */
+.theme-dark .doc-content .token.comment,
+.theme-dark .doc-content .token.prolog,
+.theme-dark .doc-content .token.doctype,
+.theme-dark .doc-content .token.cdata {
+  color: #6a737d;
+}
+
+/* 浅色主题适配 */
+.theme-light .doc-content .token.comment,
+.theme-light .doc-content .token.prolog,
+.theme-light .doc-content .token.doctype,
+.theme-light .doc-content .token.cdata {
+  color: #6a737d;
+}
+
+.theme-light .doc-content .token.punctuation {
+  color: #24292e;
+}
+
+.theme-light .doc-content .token.property,
+.theme-light .doc-content .token.tag,
+.theme-light .doc-content .token.boolean,
+.theme-light .doc-content .token.number,
+.theme-light .doc-content .token.constant,
+.theme-light .doc-content .token.symbol {
+  color: #005cc5;
+}
+
+.theme-light .doc-content .token.selector,
+.theme-light .doc-content .token.attr-name,
+.theme-light .doc-content .token.string,
+.theme-light .doc-content .token.char,
+.theme-light .doc-content .token.builtin {
+  color: #032f62;
+}
+
+.theme-light .doc-content .token.operator,
+.theme-light .doc-content .token.entity,
+.theme-light .doc-content .token.url {
+  color: #d73a49;
+}
+
+.theme-light .doc-content .token.atrule,
+.theme-light .doc-content .token.attr-value,
+.theme-light .doc-content .token.keyword {
+  color: #d73a49;
+}
+
+.theme-light .doc-content .token.function,
+.theme-light .doc-content .token.class-name {
+  color: #6f42c1;
+}
+
+.theme-light .doc-content .token.regex,
+.theme-light .doc-content .token.important,
+.theme-light .doc-content .token.variable {
+  color: #e36209;
+}
+
+/* 行内代码 */
+.theme-light .doc-inline-code {
+  background: rgba(0, 0, 0, 0.06);
+  color: #d73a49;
+}
+
+/* 代码块背景 */
+.theme-light .doc-code-block {
+  background: #f6f8fa;
+  border-color: rgba(0, 0, 0, 0.1);
+}

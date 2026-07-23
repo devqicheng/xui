@@ -1,0 +1,288 @@
+/* ============================================================
+   ComponentShowcase — Standardized component demo
+   ============================================================ */
+
+.showcase {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+/* Header */
+.showcase-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.showcase-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 6px 0;
+}
+
+.showcase-desc {
+  font-size: 13px;
+  color: var(--text2);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.showcase-when {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(0, 102, 204, 0.06);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--accent);
+}
+.theme-dark .showcase-when {
+  background: rgba(34, 211, 238, 0.06);
+}
+
+.showcase-when-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+
+.showcase-when-text {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* Demo area */
+.showcase-demo {
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--card-border);
+}
+
+/* Code block */
+.showcase-code {
+  position: relative;
+  background: var(--bg2);
+}
+
+.showcase-pre {
+  margin: 0;
+  padding: 16px 24px;
+  overflow-x: auto;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.showcase-pre code {
+  font-family: inherit;
+}
+
+/* Copy button */
+.showcase-copy {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+  z-index: 1;
+}
+
+.showcase-copy:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.showcase-copy.copied {
+  color: var(--success);
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+/* ============================================================
+   Prism.js Syntax Highlighting Theme — X UI
+   ============================================================ */
+
+/* Token colors - Dark theme */
+.theme-dark .token.comment,
+.theme-dark .token.prolog,
+.theme-dark .token.doctype,
+.theme-dark .token.cdata {
+  color: #6a737d;
+  font-style: italic;
+}
+
+.theme-dark .token.punctuation {
+  color: #abb2bf;
+}
+
+.theme-dark .token.property,
+.theme-dark .token.tag,
+.theme-dark .token.boolean,
+.theme-dark .token.number,
+.theme-dark .token.constant,
+.theme-dark .token.symbol,
+.theme-dark .token.deleted {
+  color: #e06c75;
+}
+
+.theme-dark .token.selector,
+.theme-dark .token.attr-name,
+.theme-dark .token.string,
+.theme-dark .token.char,
+.theme-dark .token.builtin,
+.theme-dark .token.inserted {
+  color: #98c379;
+}
+
+.theme-dark .token.operator,
+.theme-dark .token.entity,
+.theme-dark .token.url,
+.theme-dark .language-css .token.string,
+.theme-dark .style .token.string {
+  color: #56b6c2;
+}
+
+.theme-dark .token.atrule,
+.theme-dark .token.attr-value,
+.theme-dark .token.keyword {
+  color: #c678dd;
+}
+
+.theme-dark .token.function,
+.theme-dark .token.class-name {
+  color: #61afef;
+}
+
+.theme-dark .token.regex,
+.theme-dark .token.important,
+.theme-dark .token.variable {
+  color: #c678dd;
+}
+
+.theme-dark .token.important,
+.theme-dark .token.bold {
+  font-weight: bold;
+}
+
+.theme-dark .token.italic {
+  font-style: italic;
+}
+
+.theme-dark .token.entity {
+  cursor: help;
+}
+
+/* String colors (JSX attributes) */
+.theme-dark .token.attr-value {
+  color: #98c379;
+}
+
+/* Tag names in JSX */
+.theme-dark .token.tag .token.tag {
+  color: #e06c75;
+}
+
+.theme-dark .token.tag .token.className {
+  color: #e5c07b;
+}
+
+.theme-dark .token.tag .token.punctuation {
+  color: #abb2bf;
+}
+
+/* Light theme adjustments */
+.theme-light .token.comment,
+.theme-light .token.prolog,
+.theme-light .token.doctype,
+.theme-light .token.cdata {
+  color: #7a7a7a;
+  font-style: italic;
+}
+
+.theme-light .token.punctuation {
+  color: #383a42;
+}
+
+.theme-light .token.property,
+.theme-light .token.tag,
+.theme-light .token.boolean,
+.theme-light .token.number,
+.theme-light .token.constant,
+.theme-light .token.symbol,
+.theme-light .token.deleted {
+  color: #ca4961;
+}
+
+.theme-light .token.selector,
+.theme-light .token.attr-name,
+.theme-light .token.string,
+.theme-light .token.char,
+.theme-light .token.builtin,
+.theme-light .token.inserted {
+  color: #448361;
+}
+
+.theme-light .token.operator,
+.theme-light .token.entity,
+.theme-light .token.url,
+.theme-light .language-css .token.string,
+.theme-light .style .token.string {
+  color: #3c8c8f;
+}
+
+.theme-light .token.atrule,
+.theme-light .token.attr-value,
+.theme-light .token.keyword {
+  color: #8957a5;
+}
+
+.theme-light .token.function,
+.theme-light .token.class-name {
+  color: #3b6eb5;
+}
+
+.theme-light .token.regex,
+.theme-light .token.important,
+.theme-light .token.variable {
+  color: #8957a5;
+}
+
+/* Scrollbar for code blocks */
+.showcase-pre::-webkit-scrollbar {
+  height: 4px;
+}
+
+.showcase-pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.showcase-pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.theme-light .showcase-pre::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+}

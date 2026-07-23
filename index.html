@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X UI · 现代组件库</title>
+    <meta name="description" content="X UI - 现代化、高性能的 React 组件库，提供丰富的可复用组件，支持深浅主题切换。" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.svg" sizes="any" />
+
+    <!-- Critical theme init to prevent flash -->
+    <script>
+      (function() {
+        var key = 'wmsui-theme';
+        var isDark = true;
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw === 'light') { isDark = false; }
+          else if (raw !== 'dark' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) { isDark = false; }
+        } catch(e) {}
+        if (!isDark) document.documentElement.classList.add('theme-light');
+        else document.documentElement.classList.add('theme-dark');
+      })();
+    </script>
+
+    <!-- Loading indicator styles to prevent blank flash -->
+    <style>
+      #root:empty::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #070b16;
+        z-index: 9999;
+      }
+      .theme-light #root:empty::before { background: #f0f2f7; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

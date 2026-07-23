@@ -1,0 +1,82 @@
+/* ============================================================
+   Table Component
+   ============================================================ */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.table th {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--card);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Striped */
+.table-striped tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.theme-light .table-striped tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Hoverable */
+.table-hoverable tbody tr {
+  transition: background 0.15s;
+}
+
+.table-hoverable tbody tr:hover {
+  background: var(--card-hover);
+}
+
+/* Bordered */
+.table-bordered {
+  border: none;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid var(--card-border);
+}
+
+.table-bordered th {
+  background: var(--card-hover);
+}
+
+/* Compact */
+.table-compact th,
+.table-compact td {
+  padding: 8px 12px;
+}
+
+/* Empty state */
+.table-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 16px;
+}

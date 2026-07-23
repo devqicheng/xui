@@ -1,0 +1,94 @@
+/* ============================================================
+   Progress Component
+   Variants: default | gradient | success | warning | danger
+   Sizes: sm | md (default) | lg
+   Border-radius: sm | md | pill
+   ============================================================ */
+
+.progress { display: flex; flex-direction: column; gap: 6px; }
+.progress-label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--muted);
+}
+.progress-label strong { color: var(--text); font-weight: 600; }
+
+.progress-track {
+  width: 100%; border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+.theme-dark .progress-track {
+  background: rgba(255,255,255,0.07);
+}
+
+/* Sizes */
+.progress-sm .progress-track { height: 4px; }
+.progress-md .progress-track { height: 8px; }
+.progress-lg .progress-track { height: 14px; }
+
+/* Radius */
+.progress-radius-sm .progress-track { border-radius: var(--radius-sm); }
+.progress-radius-md .progress-track { border-radius: var(--radius-md); }
+.progress-radius-pill .progress-track { border-radius: var(--radius-pill); }
+
+/* Fill */
+.progress-fill {
+  height: 100%; border-radius: inherit;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.progress-fill-default { background: var(--accent); }
+.progress-fill-gradient {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+.progress-fill-success { background: var(--success); }
+.progress-fill-warning { background: var(--warning); }
+.progress-fill-danger { background: var(--danger); }
+
+/* Striped animation */
+.progress-striped .progress-fill {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.15) 75%,
+    transparent 75%
+  );
+  background-size: 1rem 1rem;
+  animation: progress-stripe 1s linear infinite;
+}
+.theme-light .progress-striped .progress-fill {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.4) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0.4) 75%,
+    transparent 75%
+  );
+}
+@keyframes progress-stripe {
+  from { background-position: 1rem 0; }
+  to { background-position: 0 0; }
+}
+
+/* Circular */
+.progress-circle { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.progress-circle-track {
+  fill: none; stroke: rgba(0, 0, 0, 0.08); stroke-width: 8;
+}
+.theme-dark .progress-circle-track {
+  stroke: rgba(255,255,255,0.07);
+}
+.progress-circle-fill {
+  fill: none; stroke: var(--accent); stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+.progress-circle-text {
+  position: absolute; font-size: 14px; font-weight: 700; color: var(--text);
+}

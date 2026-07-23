@@ -1,0 +1,102 @@
+/* ============================================================
+   Segmented Control Component
+   Sizes: sm | md (default) | lg
+   Variants: default | filled | outlined
+   ============================================================ */
+
+.seg { display: inline-flex; overflow: hidden; }
+
+/* Sizes */
+.seg-sm { border-radius: var(--radius-sm); }
+.seg-md { border-radius: var(--radius-md); }
+.seg-lg { border-radius: var(--radius-lg); }
+
+/* Default variant */
+.seg-default {
+  border: 1.5px solid var(--card-border);
+  background: var(--bg2);
+}
+.theme-dark .seg-default {
+  background: var(--card);
+}
+.seg-default .seg-btn {
+  color: var(--text2);
+  background: transparent;
+}
+.seg-default .seg-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; font-weight: 600;
+}
+.theme-dark .seg-default .seg-btn.active {
+  color: #04121a;
+}
+.seg-default .seg-btn:hover:not(:disabled):not(.active) {
+  color: var(--text);
+  background: var(--card-hover);
+}
+
+/* Filled variant */
+.seg-filled {
+  border-radius: var(--radius-md);
+  background: var(--bg3);
+}
+.seg-filled .seg-btn {
+  color: var(--text2);
+  background: transparent;
+}
+.seg-filled .seg-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff; font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.2);
+}
+.theme-dark .seg-filled .seg-btn.active {
+  color: #04121a;
+  box-shadow: 0 2px 8px rgba(34,211,238,0.2);
+}
+
+/* Outlined variant */
+.seg-outlined {
+  border-radius: var(--radius-md);
+  background: transparent;
+}
+.seg-outlined .seg-btn {
+  color: var(--text2);
+  background: transparent;
+  border: 1.5px solid transparent;
+}
+.seg-outlined .seg-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(0, 102, 204, 0.08);
+}
+.theme-dark .seg-outlined .seg-btn.active {
+  background: rgba(34,211,238,0.1);
+}
+.seg-outlined .seg-btn:hover:not(:disabled):not(.active) {
+  color: var(--text);
+  border-color: var(--card-border);
+}
+
+/* Sizes */
+.seg-sm .seg-btn { padding: 6px 14px; font-size: 12px; }
+.seg-md .seg-btn { padding: 9px 18px; font-size: 13px; }
+.seg-lg .seg-btn { padding: 12px 22px; font-size: 14px; }
+
+/* Common */
+.seg-btn {
+  border: none; cursor: pointer; font-weight: 500;
+  transition: all 0.15s; white-space: nowrap; position: relative;
+}
+.seg-btn:disabled { cursor: not-allowed; opacity: 0.45; }
+.seg-btn:not(:last-child) { border-right: none; }
+
+/* Active indicator dot */
+.seg-dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; margin-left: 5px;
+}
+
+/* Pill style */
+.seg-pill { border-radius: var(--radius-pill); }
+.seg-pill.seg-sm { border-radius: calc(var(--radius-sm) + 999px); }
+.seg-pill.seg-lg { border-radius: calc(var(--radius-lg) + 999px); }

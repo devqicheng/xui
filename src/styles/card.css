@@ -1,0 +1,78 @@
+/* ============================================================
+   Card Component
+   Variants: default | elevated | outlined | glass
+   Padding: none | sm | md (default) | lg | xl
+   Border-radius: sm | md | lg | xl | none
+   ============================================================ */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.theme-dark .card {
+  backdrop-filter: blur(10px);
+}
+
+.card-clickable { cursor: pointer; }
+.card-clickable:hover {
+  background: var(--card-hover);
+  border-color: var(--card-border);
+  box-shadow: 0 8px 32px var(--shadow);
+  transform: translateY(-1px);
+}
+
+/* Padding */
+.card-pad-none { padding: 0; }
+.card-pad-sm { padding: 10px; }
+.card-pad-md { padding: 18px; }
+.card-pad-lg { padding: 28px; }
+.card-pad-xl { padding: 40px; }
+
+/* Radius */
+.card-radius-sm { border-radius: var(--radius-sm); }
+.card-radius-md { border-radius: var(--radius-md); }
+.card-radius-lg { border-radius: var(--radius-lg); }
+.card-radius-xl { border-radius: var(--radius-xl); }
+.card-radius-none { border-radius: 0; }
+.card-radius-pill { border-radius: var(--radius-pill); }
+
+/* Variants */
+.card-elevated {
+  background: var(--card);
+  border-color: transparent;
+  box-shadow: 0 8px 40px var(--shadow);
+}
+.theme-light .card-elevated {
+  border-color: var(--card-border);
+}
+
+.card-outlined {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.card-glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-color: rgba(255,255,255,0.1);
+}
+.theme-light .card-glass {
+  background: rgba(255,255,255,0.8);
+}
+
+/* Card header / footer */
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--card-border);
+}
+.card-footer {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 8px; margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid var(--card-border);
+}
+.card-title { font-size: 14px; font-weight: 600; margin: 0; }
+.card-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
