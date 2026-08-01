@@ -84,8 +84,8 @@
 }
 
 .home-btn-secondary:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Features */
@@ -139,7 +139,7 @@
 .home-section-more {
   font-size: 13px;
   font-weight: 400;
-  color: var(--primary);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -169,7 +169,7 @@
 }
 
 .home-cat-icon {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .home-cat-title {
@@ -204,8 +204,8 @@
 }
 
 .home-cat-chip:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Responsive */

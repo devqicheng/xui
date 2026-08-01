@@ -17,7 +17,7 @@ const Skeleton = ({ variant = 'text', width, height, count = 1, className = '' }
 
 Skeleton.propTypes = {
   /** 骨架变体 */
-  variant: PropTypes.oneOf(['text', 'rect', 'circle', 'card']),
+  variant: PropTypes.oneOf(['text', 'rect', 'circle', 'card', 'button']),
   /** 宽度 */
   width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   /** 高度 */
@@ -54,7 +54,7 @@ SkeletonCard.propTypes = {
 };
 
 // 预设：头像+文字组合
-const SkeletonAvatar = ({ avatarSize = 40, lines = 2 }) => {
+const SkeletonAvatar = ({ avatarSize = 40 }) => {
   return (
     <div className="skeleton-avatar-row">
       <Skeleton variant="circle" width={avatarSize} height={avatarSize} />
@@ -69,8 +69,6 @@ const SkeletonAvatar = ({ avatarSize = 40, lines = 2 }) => {
 SkeletonAvatar.propTypes = {
   /** 头像尺寸 */
   avatarSize: PropTypes.number,
-  /** 文本行数 */
-  lines: PropTypes.number,
 };
 
 // 预设：表格行骨架

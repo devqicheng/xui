@@ -1,0 +1,104 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "X UI Error Reporting API",
+    "version": "1.0.0",
+    "description": "前端错误上报接口契约（宪章第六章：与后端协作的唯一真理源）"
+  },
+  "paths": {
+    "/api/errors/report": {
+      "post": {
+        "summary": "批量上报前端错误",
+        "operationId": "reportErrors",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErrorReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "上报成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数错误"
+          },
+          "500": {
+            "description": "服务器内部错误"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorReportRequest": {
+        "type": "object",
+        "required": ["errors"],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorReportItem"
+            }
+          },
+          "appVersion": {
+            "type": "string",
+            "description": "应用版本"
+          },
+          "buildTime": {
+            "type": "string",
+            "description": "构建时间"
+          }
+        }
+      },
+      "ErrorReportItem": {
+        "type": "object",
+        "required": ["message"],
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "错误消息"
+          },
+          "stack": {
+            "type": "string",
+            "description": "错误堆栈（已脱敏）"
+          },
+          "name": {
+            "type": "string",
+            "description": "错误类型名"
+          },
+          "level": {
+            "type": "string",
+            "enum": ["error", "warning", "info"],
+            "description": "错误级别"
+          },
+          "context": {
+            "type": "object",
+            "description": "附加上下文"
+          }
+        }
+      },
+      "ErrorReportResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "是否上报成功"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,33 +1,27 @@
-import { useState } from 'react';
+// ============================================================
+// components/common/Navbar.jsx — 顶部导航栏
+// 宪章 4.3：主题为全局状态，统一走 appStore（Zustand），
+// UI 层禁止直接操作 localStorage。
+// ============================================================
 import { Link, useLocation } from 'react-router-dom';
+import PropTypes from 'prop-types';
 import Icon from './Icon';
+import useAppStore from '../../stores/appStore';
+import { THEME_MODES } from '../../config/constants';
 import './Navbar.css';
 
-const Navbar = () => {
-  const [isDark, setIsDark] = useState(() => {
-    try {
-      const raw = localStorage.getItem('wmsui-theme');
-      if (raw) return raw === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    } catch {
-      return false;
-    }
-  });
+/**
+ * 顶部导航栏（品牌 + 导航链接 + 主题切换）
+ * @param {object} props - 组件属性
+ * @returns {JSX.Element}
+ */
+const Navbar = ({ navItems = NAV_DEFAULT_ITEMS }) => {
+  const theme = useAppStore((s) => s.theme);
+  const toggleTheme = useAppStore((s) => s.toggleTheme);
   const location = useLocation();
 
-  const toggleTheme = () => {
-    const next = !isDark;
-    setIsDark(next);
-    try {
-      localStorage.setItem('wmsui-theme', next ? 'dark' : 'light');
-    } catch {}
-    const html = document.documentElement;
-    html.classList.remove('theme-light', 'theme-dark');
-    if (next) html.classList.add('theme-dark');
-    else html.classList.add('theme-light');
-  };
-
   const isActive = (path) => location.pathname === path;
+  const isDark = theme === THEME_MODES.DARK;
 
   return (
     <nav className="navbar">
@@ -70,18 +64,16 @@ const Navbar = () => {
         {/* Group 3 - 右对齐：导航链接 + 主题切换 */}
         <div className="navbar-group navbar-group--right">
           <div className="navbar-links">
-            <Link className={`navbar-link ${isActive('/') ? 'active' : ''}`} to="/">
-              <Icon name="home" size={12} />
-              首页
-            </Link>
-            <Link className={`navbar-link ${isActive('/coms') ? 'active' : ''}`} to="/coms">
-              <Icon name="grid" size={12} />
-              组件
-            </Link>
-            <Link className={`navbar-link ${isActive('/design') ? 'active' : ''}`} to="/design">
-              <Icon name="palette" size={12} />
-              设计
-            </Link>
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                className={`navbar-link ${isActive(item.path) ? 'active' : ''}`}
+                to={item.path}
+              >
+                <Icon name={item.icon} size={12} />
+                {item.label}
+              </Link>
+            ))}
           </div>
 
           <button className="navbar-theme" onClick={toggleTheme} title="切换主题">
@@ -91,6 +83,23 @@ const Navbar = () => {
       </div>
     </nav>
   );
+};
+
+const NAV_DEFAULT_ITEMS = [
+  { path: '/', label: '首页', icon: 'home' },
+  { path: '/coms', label: '组件', icon: 'grid' },
+  { path: '/design', label: '设计', icon: 'palette' },
+];
+
+Navbar.propTypes = {
+  /** 导航项列表 */
+  navItems: PropTypes.arrayOf(
+    PropTypes.shape({
+      path: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+      icon: PropTypes.string,
+    })
+  ),
 };
 
 export default Navbar;

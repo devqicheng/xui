@@ -1,72 +1,35 @@
+// ============================================================
+// components/feedback/Modal.jsx — 通用弹窗组件
+// 宪章 4.1：函数组件 + Hooks，PropTypes 校验，单一职责。
+// 类型预设（MODAL_TYPES）见 modalTypes.js，
+// Alert/Confirm 便捷包装见 ModalPresets.jsx。
+// ============================================================
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import Icon from '../common/Icon';
+import { MODAL_TYPES } from './modalTypes';
 import './Modal.css';
 
-// ============== 内置类型预设 ==============
-export const MODAL_TYPES = {
-  error: {
-    icon: 'xCircle',
-    defaultTitle: '操作失败',
-    iconBg: 'rgba(255, 107, 107, 0.15)',
-    iconColor: '#ff6b6b',
-    primaryBtnStyle: 'danger',
-  },
-  warning: {
-    icon: 'alertCircle',
-    defaultTitle: '警告',
-    iconBg: 'rgba(255, 183, 77, 0.15)',
-    iconColor: '#ffb74d',
-    primaryBtnStyle: 'warning',
-  },
-  success: {
-    icon: 'checkCircle',
-    defaultTitle: '操作成功',
-    iconBg: 'rgba(76, 175, 80, 0.15)',
-    iconColor: '#66bb6a',
-    primaryBtnStyle: 'success',
-  },
-  info: {
-    icon: 'info',
-    defaultTitle: '提示',
-    iconBg: 'rgba(100, 181, 246, 0.15)',
-    iconColor: '#64b5f6',
-    primaryBtnStyle: 'primary',
-  },
-  confirm: {
-    icon: 'help',
-    defaultTitle: '确认操作',
-    iconBg: 'rgba(156, 39, 176, 0.15)',
-    iconColor: '#ce93d8',
-    primaryBtnStyle: 'primary',
-  },
-};
-
-// ============== Modal 组件 ==============
+/**
+ * 通用弹窗组件（支持模态/非模态、拖拽、键盘关闭、多种动画）
+ * @param {object} props - 组件属性
+ * @returns {JSX.Element|null}
+ */
 const Modal = ({
-  // 基础
   open = false,
   onClose,
   title,
   children,
   type = 'info',
-
-  // 尺寸
   width = 420,
   maxWidth = '90vw',
-
-  // 模态设置
   modal = true,
   maskClosable = true,
   keyboard = true,
-
-  // 内容
   icon,
   iconBg,
   iconColor,
   content,
-
-  // 按钮
   showClose = true,
   closeText = '关闭',
   primaryText = '确定',
@@ -74,19 +37,13 @@ const Modal = ({
   primaryBtnStyle = 'primary',
   onPrimary,
   primaryBtnProps = {},
-
-  // 动画
   animation = true,
   transitionName = 'modal',
-
-  // 高级
   className = '',
   style = {},
   zIndex = 9999,
   bodyStyle = {},
   footer,
-
-  // 拖拽
   draggable = false,
 }) => {
   const [visible, setVisible] = useState(false);
@@ -110,9 +67,7 @@ const Modal = ({
   useEffect(() => {
     if (open) {
       setVisible(true);
-      requestAnimationFrame(() => {
-        setAnimated(true);
-      });
+      requestAnimationFrame(() => setAnimated(true));
     } else {
       setAnimated(false);
       const timer = setTimeout(() => setVisible(false), 300);
@@ -123,9 +78,7 @@ const Modal = ({
   useEffect(() => {
     if (!keyboard || !open || !modal) return;
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose?.();
-      }
+      if (e.key === 'Escape') onClose?.();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -133,9 +86,7 @@ const Modal = ({
 
   const handleMaskClick = useCallback(
     (e) => {
-      if (e.target === e.currentTarget && maskClosable) {
-        onClose?.();
-      }
+      if (e.target === e.currentTarget && maskClosable) onClose?.();
     },
     [maskClosable, onClose]
   );
@@ -148,7 +99,6 @@ const Modal = ({
         x: e.clientX - modalRef.current.offsetLeft,
         y: e.clientY - modalRef.current.offsetTop,
       };
-
       const handleMouseMove = (moveEvent) => {
         if (!dragStartRef.current) return;
         const left = moveEvent.clientX - dragStartRef.current.x;
@@ -157,13 +107,11 @@ const Modal = ({
         modalRef.current.style.top = `${top}px`;
         modalRef.current.style.transform = 'none';
       };
-
       const handleMouseUp = () => {
         dragStartRef.current = null;
         document.removeEventListener('mousemove', handleMouseMove);
         document.removeEventListener('mouseup', handleMouseUp);
       };
-
       document.addEventListener('mousemove', handleMouseMove);
       document.addEventListener('mouseup', handleMouseUp);
     },
@@ -199,7 +147,6 @@ const Modal = ({
       style={{ zIndex }}
     >
       <div ref={modalRef} className={modalClass} style={modalStyle} onMouseDown={handleDragStart}>
-        {/* Header */}
         {(title || showClose) && (
           <div className="modal-header">
             <div className="modal-header-content">
@@ -211,19 +158,17 @@ const Modal = ({
               <span className="modal-title">{finalTitle}</span>
             </div>
             {showClose && (
-              <button className="modal-close" onClick={onClose} aria-label="关闭">
+              <button className="modal-close" onClick={onClose} aria-label={closeText}>
                 <Icon name="x" size={16} />
               </button>
             )}
           </div>
         )}
 
-        {/* Body */}
         <div className="modal-body" style={bodyStyle}>
           {children || content}
         </div>
 
-        {/* Footer */}
         {(primaryText || secondaryText || footer) && (
           <div className="modal-footer">
             {footer || (
@@ -282,7 +227,7 @@ Modal.propTypes = {
   content: PropTypes.node,
   /** 显示关闭按钮 */
   showClose: PropTypes.bool,
-  /** 关闭按钮文本 */
+  /** 关闭按钮 aria-label */
   closeText: PropTypes.string,
   /** 主按钮文本 */
   primaryText: PropTypes.string,
@@ -312,67 +257,4 @@ Modal.propTypes = {
   draggable: PropTypes.bool,
 };
 
-// ============== 便捷包装组件 ==============
-const Alert = ({ open, onClose, type = 'info', title, content, ...props }) => {
-  return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      type={type}
-      title={title}
-      content={content}
-      secondaryText={null}
-      showClose={false}
-      maskClosable={false}
-      {...props}
-    />
-  );
-};
-
-Alert.propTypes = {
-  open: PropTypes.bool,
-  onClose: PropTypes.func,
-  type: PropTypes.oneOf(['info', 'success', 'warning', 'error', 'confirm']),
-  title: PropTypes.node,
-  content: PropTypes.node,
-};
-
-const Confirm = ({
-  open,
-  onClose,
-  onConfirm,
-  type = 'confirm',
-  title,
-  content,
-  confirmText = '确定',
-  cancelText = '取消',
-  ...props
-}) => {
-  return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      type={type}
-      title={title}
-      content={content}
-      primaryText={confirmText}
-      secondaryText={cancelText}
-      onPrimary={onConfirm}
-      {...props}
-    />
-  );
-};
-
-Confirm.propTypes = {
-  open: PropTypes.bool,
-  onClose: PropTypes.func,
-  onConfirm: PropTypes.func,
-  type: PropTypes.oneOf(['info', 'success', 'warning', 'error', 'confirm']),
-  title: PropTypes.node,
-  content: PropTypes.node,
-  confirmText: PropTypes.string,
-  cancelText: PropTypes.string,
-};
-
 export default Modal;
-export { Alert, Confirm };

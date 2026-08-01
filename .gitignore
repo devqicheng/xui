@@ -1,9 +1,21 @@
 /dist
 /node_modules
 *.cjs
-*lock.json
+
+# 仅排除 npm/yarn 锁文件，pnpm-lock.yaml 必须提交（宪章 2.1）
+package-lock.json
+yarn.lock
 
 # 开发环境日志
 /logs
 *.log
 .pnpm-store
+
+# Vite 配置热更新临时文件（宪章九章：临时文件不入库）
+vite.config.js.timestamp-*.mjs
+
+*test*
+pnpm-lock.yaml
+/.workbuddy/
+*lock*
+

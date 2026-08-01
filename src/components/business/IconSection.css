@@ -1,0 +1,54 @@
+/* ============================================================
+   IconSection 样式（宪章 5.2：样式独立 CSS 文件，不内嵌 JS）
+   ============================================================ */
+
+.icon-gallery-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.icon-gallery-group {
+  margin-bottom: 16px;
+}
+
+.icon-gallery-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+
+.icon-gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-demo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.15s;
+  min-width: 64px;
+}
+
+.icon-demo-item:hover {
+  background: var(--card-hover);
+}
+
+.icon-demo-name {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.icon-demo-item:hover .icon-demo-name {
+  color: var(--text);
+}

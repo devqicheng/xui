@@ -1,0 +1,146 @@
+/* ============================================================
+   variables.css — 由 design-tokens.json 自动生成
+   ⚠️ 请勿手动修改本文件：修改令牌后运行 pnpm generate:tokens
+   ============================================================ */
+
+/* 主题语义变量（与 theme.css 同构，组件直接消费）
+   注意：深色为默认主题（:root + .theme-dark 等价），
+   浅色通过 .theme-light 覆盖实现切换 */
+:root, .theme-dark {
+  --bg: #070b16;
+  --bg2: #0d1324;
+  --bg3: #111827;
+  --bg4: #1a2332;
+  --card: rgba(255, 255, 255, 0.04);
+  --card-hover: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #e7ecf5;
+  --text2: #b8c4d8;
+  --muted: #8b97ad;
+  --accent: #22d3ee;
+  --accent2: #7c5cff;
+  --accent3: #f59e0b;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --colors-dark-bg-primary: #070b16;
+  --colors-dark-bg-secondary: #0d1324;
+  --colors-dark-bg-tertiary: #111827;
+  --colors-dark-bg-quaternary: #1a2332;
+  --colors-dark-card-default: rgba(255, 255, 255, 0.04);
+  --colors-dark-card-hover: rgba(255, 255, 255, 0.07);
+  --colors-dark-card-border: rgba(255, 255, 255, 0.08);
+  --colors-dark-text-primary: #e7ecf5;
+  --colors-dark-text-secondary: #b8c4d8;
+  --colors-dark-text-muted: #8b97ad;
+  --colors-dark-accent-primary: #22d3ee;
+  --colors-dark-accent-secondary: #7c5cff;
+  --colors-dark-accent-tertiary: #f59e0b;
+  --colors-dark-semantic-success: #34d399;
+  --colors-dark-semantic-danger: #f87171;
+  --colors-dark-semantic-warning: #fbbf24;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.12);
+  --scrollbar-thumbHover: rgba(255, 255, 255, 0.2);
+}
+
+.theme-light {
+  --bg: #f5f7fa;
+  --bg2: #ffffff;
+  --bg3: #eef1f5;
+  --bg4: #e2e6ec;
+  --card: #ffffff;
+  --card-hover: #f8fafc;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --text: #1a1f36;
+  --text2: #4a5568;
+  --muted: #8492a6;
+  --accent: #2563eb;
+  --accent2: #7c3aed;
+  --accent-light: rgba(37, 99, 235, 0.08);
+  --success: #059669;
+  --success-light: rgba(5, 150, 105, 0.08);
+  --danger: #dc2626;
+  --danger-light: rgba(220, 38, 38, 0.08);
+  --warning: #d97706;
+  --warning-light: rgba(217, 119, 6, 0.08);
+  --scrollbar-track: rgba(0, 0, 0, 0.04);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+  --colors-light-bg-primary: #f5f7fa;
+  --colors-light-bg-secondary: #ffffff;
+  --colors-light-bg-tertiary: #eef1f5;
+  --colors-light-bg-quaternary: #e2e6ec;
+  --colors-light-card-default: #ffffff;
+  --colors-light-card-hover: #f8fafc;
+  --colors-light-card-border: rgba(0, 0, 0, 0.06);
+  --colors-light-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --colors-light-card-shadowHover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --colors-light-text-primary: #1a1f36;
+  --colors-light-text-secondary: #4a5568;
+  --colors-light-text-muted: #8492a6;
+  --colors-light-accent-primary: #2563eb;
+  --colors-light-accent-secondary: #7c3aed;
+  --colors-light-accent-light: rgba(37, 99, 235, 0.08);
+  --colors-light-semantic-success: #059669;
+  --colors-light-semantic-successLight: rgba(5, 150, 105, 0.08);
+  --colors-light-semantic-danger: #dc2626;
+  --colors-light-semantic-dangerLight: rgba(220, 38, 38, 0.08);
+  --colors-light-semantic-warning: #d97706;
+  --colors-light-semantic-warningLight: rgba(217, 119, 6, 0.08);
+  --scrollbar-track: rgba(0, 0, 0, 0.04);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+  --scrollbar-thumbHover: rgba(0, 0, 0, 0.25);
+}
+
+:root {
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  /* Typography */
+  --typography-fontFamily-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --typography-fontSize-xs: 11px;
+  --typography-fontSize-sm: 13px;
+  --typography-fontSize-base: 14px;
+  --typography-fontSize-lg: 16px;
+  --typography-fontSize-xl: 18px;
+  --typography-fontSize-2xl: 26px;
+  --typography-fontWeight-normal: 400;
+  --typography-fontWeight-medium: 500;
+  --typography-fontWeight-semibold: 600;
+  --typography-fontWeight-bold: 700;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --transitions-fast: 0.15s ease;
+  --transitions-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transitions-slow: 0.5s ease;
+}

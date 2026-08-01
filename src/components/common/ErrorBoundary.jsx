@@ -1,4 +1,10 @@
+// ============================================================
+// components/common/ErrorBoundary.jsx — 错误边界组件
+// 注：错误边界是 React 官方要求必须使用 class 的例外场景，
+// 其余组件一律函数式（宪章 4.1）。
+// ============================================================
 import { Component } from 'react';
+import PropTypes from 'prop-types';
 import { reportError } from '../../utils/errorHandler';
 import './ErrorBoundary.css';
 
@@ -104,13 +110,26 @@ export default class ErrorBoundary extends Component {
   }
 }
 
+ErrorBoundary.propTypes = {
+  /** 自定义错误 UI */
+  fallback: PropTypes.node,
+  /** 错误回调（error, errorInfo） */
+  onError: PropTypes.func,
+  /** 错误级别：page / section / component */
+  level: PropTypes.oneOf(['page', 'section', 'component']),
+  /** 是否显示默认错误 UI */
+  showError: PropTypes.bool,
+  /** 子组件 */
+  children: PropTypes.node,
+};
+
 // ============== 便捷包装组件 ==============
 
 // 页面级错误边界
 export function PageErrorBoundary({ children, ...props }) {
   return (
-    <ErrorBoundary 
-      level="page" 
+    <ErrorBoundary
+      level="page"
       showError={true}
       {...props}
     >
@@ -119,10 +138,15 @@ export function PageErrorBoundary({ children, ...props }) {
   );
 }
 
+PageErrorBoundary.propTypes = {
+  /** 子组件 */
+  children: PropTypes.node,
+};
+
 // Section 级错误边界（不会整个页面崩溃）
 export function SectionErrorBoundary({ children, ...props }) {
   return (
-    <ErrorBoundary 
+    <ErrorBoundary
       level="section"
       showError={true}
       fallback={
@@ -136,3 +160,8 @@ export function SectionErrorBoundary({ children, ...props }) {
     </ErrorBoundary>
   );
 }
+
+SectionErrorBoundary.propTypes = {
+  /** 子组件 */
+  children: PropTypes.node,
+};

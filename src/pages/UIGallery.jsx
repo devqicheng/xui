@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef, Suspense, lazy } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef, Suspense } from 'react';
+import PropTypes from 'prop-types';
 import SectionSkeleton from '../components/feedback/SectionSkeleton';
 import { CATEGORIES, SECTIONS, getDesc } from '../config/sections.jsx';
 import { useLazySections, SECTION_COMPONENTS } from '../hooks/useLazySections';
@@ -18,6 +18,13 @@ function Content({ sectionId, title }) {
   }
   return <Component title={title} desc={getDesc(sectionId)} />;
 }
+
+Content.propTypes = {
+  /** 区块 id */
+  sectionId: PropTypes.string,
+  /** 区块标题 */
+  title: PropTypes.string,
+};
 
 // Left sidebar
 function DemoSidebar({ activeSection, onSectionClick }) {
@@ -51,6 +58,13 @@ function DemoSidebar({ activeSection, onSectionClick }) {
   );
 }
 
+DemoSidebar.propTypes = {
+  /** 当前激活区块 */
+  activeSection: PropTypes.string,
+  /** 区块点击回调 */
+  onSectionClick: PropTypes.func,
+};
+
 // Right TOC
 function DemoToc({ activeSection, onSectionClick }) {
   const idx = SECTIONS.findIndex(s => s.id === activeSection);
@@ -79,8 +93,15 @@ function DemoToc({ activeSection, onSectionClick }) {
   );
 }
 
+DemoToc.propTypes = {
+  /** 当前激活区块 */
+  activeSection: PropTypes.string,
+  /** 区块点击回调 */
+  onSectionClick: PropTypes.func,
+};
+
 // Main content area
-function MainContent({ sectionRefs, loaded, visible, observe, onSectionClick }) {
+function MainContent({ sectionRefs, loaded, visible, observe }) {
   return (
     <main className="demo-content">
       {SECTIONS.map(s => {
@@ -112,13 +133,23 @@ function MainContent({ sectionRefs, loaded, visible, observe, onSectionClick }) 
   );
 }
 
+MainContent.propTypes = {
+  /** 区块 DOM refs */
+  sectionRefs: PropTypes.object,
+  /** 已加载区块集合 */
+  loaded: PropTypes.instanceOf(Set),
+  /** 可见区块集合 */
+  visible: PropTypes.instanceOf(Set),
+  /** 观察回调 */
+  observe: PropTypes.func,
+};
+
 // ============== UIGallery ==============
 
 export default function UIGallery() {
   const sectionRefs = useRef({});
   const [activeSection, setActiveSection] = useState('button');
   const { loaded, visible, observe, forceVisible } = useLazySections();
-  const navigate = useNavigate();
 
   // IntersectionObserver for TOC highlighting
   useEffect(() => {
@@ -154,7 +185,6 @@ export default function UIGallery() {
         loaded={loaded}
         visible={visible}
         observe={observe}
-        onSectionClick={handleSectionClick}
       />
       <DemoToc
         activeSection={activeSection}

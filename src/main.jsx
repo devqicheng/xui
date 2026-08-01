@@ -1,17 +1,17 @@
+// ============================================================
+// main.jsx — 应用入口
+// 宪章 3.1：入口文件负责挂载；路由见 routes.jsx；
+// 全局样式统一在此引入；主题初始化走 appStore（宪章 4.3）。
+// ============================================================
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import App from './App';
-import Home from './pages/Home';
-import UIGallery from './pages/UIGallery';
-import Design from './pages/Design';
-import WelcomeScreen from './components/common/WelcomeScreen';
-import ErrorBoundary from './components/common/ErrorBoundary';
-import { ModalProvider } from './context/ModalContext';
 import { initErrorReporter } from './utils/errorHandler';
-import './theme.css';
+import useAppStore from './stores/appStore';
+import config from './config';
+import './global.css';
+import './styles/variables.css';
 import './styles/layout.css';
-import './App.css';
 import './pages/home.css';
 import './components/common/button.css';
 import './components/data-entry/input.css';
@@ -32,44 +32,19 @@ import './components/feedback/Tooltip.css';
 import './components/feedback/Modal.css';
 import './components/common/ErrorBoundary.css';
 
-// ============== 初始化错误捕获 ==============
+// ============== 初始化错误捕获（宪章 6/7：异步上报 + 批量 + 抖动） ==============
 initErrorReporter({
-  apiEndpoint: import.meta.env.VITE_ERROR_API || '/api/errors/report',
+  apiEndpoint: config.errorApiEndpoint,
   enabled: true,
   maxErrorsPerSession: 50,
   batchSize: 10,
 });
 
-// ============== 初始化主题 ==============
-(function initTheme() {
-  const html = document.documentElement;
-  html.classList.remove('theme-light', 'theme-dark');
-  try {
-    const saved = localStorage.getItem('wmsui-theme');
-    if (saved === 'dark') html.classList.add('theme-dark');
-    else if (saved === 'light') html.classList.add('theme-light');
-    else if (window.matchMedia('(prefers-color-scheme: dark)').matches) html.classList.add('theme-dark');
-    else html.classList.add('theme-light');
-  } catch {
-    html.classList.add('theme-light');
-  }
-})();
+// ============== 初始化主题（宪章 4.3：全局状态走 Store） ==============
+useAppStore.getState().initTheme();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <ModalProvider>
-        <ErrorBoundary level="page">
-          <WelcomeScreen />
-          <Routes>
-            <Route path="/" element={<App />}>
-              <Route index element={<Home />} />
-              <Route path="coms" element={<UIGallery />} />
-              <Route path="design" element={<Design />} />
-            </Route>
-          </Routes>
-        </ErrorBoundary>
-      </ModalProvider>
-    </BrowserRouter>
+    <App />
   </React.StrictMode>
 );

@@ -1,3 +1,8 @@
+// ============================================================
+// components/common/DocRenderer.jsx — Markdown 文档渲染器
+// 宪章 7.2：marked 解析为异步流程（fetch 文档由调用方负责）；
+// 排版样式见 DocRenderer.css（宪章 5.2，样式不内嵌 JS 字符串）。
+// ============================================================
 import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { marked } from 'marked';
@@ -14,7 +19,7 @@ marked.setOptions({
   breaks: false,
 });
 
-// 自定义渲染器
+// 自定义渲染器（代码高亮 + 表格容器）
 function createRenderer() {
   const renderer = new marked.Renderer();
 
@@ -36,7 +41,11 @@ function createRenderer() {
   return renderer;
 }
 
-// 解析目录
+/**
+ * 解析 Markdown 目录（## 标题）
+ * @param {string} markdown - Markdown 原文
+ * @returns {Array<{level: number, text: string, id: string}>}
+ */
 export function parseTableOfContents(markdown) {
   const toc = [];
   const regex = /^##\s+(.+)$/gm;
@@ -51,7 +60,11 @@ export function parseTableOfContents(markdown) {
   return toc;
 }
 
-// MD 渲染组件
+/**
+ * MD 渲染组件
+ * @param {object} props - 组件属性
+ * @returns {JSX.Element}
+ */
 const DocRenderer = ({ content, className = '' }) => {
   const [html, setHtml] = useState('');
 
@@ -73,157 +86,3 @@ DocRenderer.propTypes = {
 };
 
 export default DocRenderer;
-
-// 代码块样式
-export const docStyles = `
-.doc-content {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--text);
-}
-
-.doc-content h1 {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 24px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--card-border);
-  color: var(--text);
-}
-
-.doc-content h2 {
-  font-size: 20px;
-  font-weight: 600;
-  margin: 32px 0 16px;
-  padding-top: 16px;
-  color: var(--text);
-  border-top: 1px solid var(--card-border);
-}
-
-.doc-content h2:first-of-type {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
-}
-
-.doc-content h3 {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 24px 0 12px;
-  color: var(--text);
-}
-
-.doc-content p {
-  margin: 0 0 16px;
-  color: var(--text2);
-}
-
-.doc-content ul, .doc-content ol {
-  margin: 0 0 16px;
-  padding-left: 24px;
-  color: var(--text2);
-}
-
-.doc-content li {
-  margin-bottom: 8px;
-}
-
-.doc-content strong {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.doc-content a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.doc-content a:hover {
-  text-decoration: underline;
-}
-
-/* Inline code */
-.doc-inline-code {
-  padding: 2px 6px;
-  background: var(--bg3);
-  border-radius: 4px;
-  font-family: 'SF Mono', Consolas, monospace;
-  font-size: 13px;
-  color: var(--danger);
-}
-
-/* Code block */
-.doc-code-block {
-  margin: 16px 0;
-  padding: 16px 20px;
-  background: var(--bg2);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--card-border);
-  overflow-x: auto;
-}
-
-.doc-code-block code {
-  font-family: 'SF Mono', Consolas, monospace;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-/* Table */
-.doc-table-wrapper {
-  margin: 16px 0;
-  overflow-x: auto;
-}
-
-.doc-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.doc-table th,
-.doc-table td {
-  padding: 10px 14px;
-  border: 1px solid var(--card-border);
-  text-align: left;
-}
-
-.doc-table th {
-  background: var(--bg2);
-  font-weight: 600;
-  color: var(--text);
-}
-
-.doc-table td {
-  color: var(--text2);
-}
-
-/* TOC */
-.doc-toc {
-  padding: 16px;
-  background: var(--bg2);
-  border-radius: var(--radius-md);
-  margin-bottom: 24px;
-}
-
-.doc-toc-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 12px;
-}
-
-.doc-toc-item {
-  display: block;
-  padding: 6px 0;
-  font-size: 13px;
-  color: var(--text2);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.doc-toc-item:hover {
-  color: var(--accent);
-}
-`;

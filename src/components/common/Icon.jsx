@@ -1,35 +1,59 @@
-/**
- * Icon Component — X UI
- * 直接从 public/icons 目录动态加载 SVG 文件
- * 使用方式: <Icon name="home" size={16} />
- *
- * 图标来源: public/icons/*.svg (无硬编码，新增图标只需添加文件)
- */
+// ============================================================
+// components/common/Icon.jsx — 图标组件（动态扫描分类目录）
+// 宪章 3.1 / 5.1：SVG 资源存放于 src/assets/icons/<category>/，
+// 无任何硬编码清单；新增图标只需放入对应分类目录。
+// 宪章 7.2：import.meta.glob 构建期静态分析，运行时零请求。
+// 注意：必须位于 src/ 内（?raw 导入），public 目录不可被 JS import。
+// ============================================================
 import PropTypes from 'prop-types';
 
-// 使用 Vite 的 glob 动态导入所有 SVG 文件
-const svgModules = import.meta.glob('/public/icons/*.svg', {
+// 动态扫描 src/assets/icons/<分类>/*.svg（构建期静态收集，?raw 内联内容）
+const svgModules = import.meta.glob('/src/assets/icons/*/*.svg', {
   query: '?raw',
   import: 'default',
   eager: true,
 });
 
-// 构建图标映射表（小写 key 方便查找）
-const ICON_MAP = {};
-const ICON_NAME_MAP = {}; // 小写 -> 原名
+/**
+ * 图标数据映射结构：
+ * {
+ *   category: { lowerName: { raw: string, fileName: string } }
+ * }
+ */
+const CATEGORY_ICON_MAP = {};
+const ALL_ICON_MAP = {}; // lowerName -> raw svg content
+const ALL_ICON_NAME_MAP = {}; // lowerName -> 原名
+const ALL_ICON_CATEGORIES = {}; // category -> [names]
 
 Object.entries(svgModules).forEach(([path, content]) => {
-  const fileName = path.split('/').pop().replace('.svg', '');
+  const segments = path.split('/');
+  const category = segments[segments.length - 2]; // 分类目录名
+  const fileName = segments[segments.length - 1].replace('.svg', '');
   const lowerName = fileName.toLowerCase();
-  ICON_MAP[lowerName] = content;
-  ICON_NAME_MAP[lowerName] = fileName;
+
+  if (!CATEGORY_ICON_MAP[category]) CATEGORY_ICON_MAP[category] = {};
+  CATEGORY_ICON_MAP[category][lowerName] = { raw: content, fileName };
+
+  if (!ALL_ICON_CATEGORIES[category]) ALL_ICON_CATEGORIES[category] = [];
+  ALL_ICON_CATEGORIES[category].push(lowerName);
+
+  ALL_ICON_MAP[lowerName] = content;
+  ALL_ICON_NAME_MAP[lowerName] = fileName;
 });
 
+// 按分类名称排序，保证稳定输出
+const ICON_GROUPS = Object.fromEntries(
+  Object.entries(ALL_ICON_CATEGORIES)
+    .map(([cat, names]) => [cat, names.sort()])
+    .sort(([a], [b]) => a.localeCompare(b))
+);
+
 // 导出所有可用图标名称
-const ICON_NAMES = Object.keys(ICON_MAP);
+const ICON_NAMES = Object.keys(ALL_ICON_MAP);
 
 // 兜底 SVG（内嵌，不依赖外部文件）
-const FALLBACK_SVG = '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>';
+const FALLBACK_SVG =
+  '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>';
 
 /**
  * 解析 SVG 字符串，提取内部元素
@@ -44,7 +68,7 @@ function parseSvgContent(svgString) {
 
 /**
  * Icon 组件
- * @param {Object} props
+ * @param {object} props - 组件属性
  * @param {string} props.name - 图标名称（不带 .svg 后缀）
  * @param {number} [props.size=20] - 图标尺寸
  * @param {string} [props.color='currentColor'] - 图标颜色
@@ -53,7 +77,7 @@ function parseSvgContent(svgString) {
  */
 const Icon = ({ name, size = 20, color = 'currentColor', className = '', ...props }) => {
   const lowerName = (name || '').toLowerCase();
-  const iconContent = ICON_MAP[lowerName];
+  const iconContent = ALL_ICON_MAP[lowerName];
   const isFallback = !iconContent;
 
   if (isFallback) {
@@ -93,4 +117,4 @@ Icon.propTypes = {
 };
 
 export default Icon;
-export { ICON_MAP, ICON_NAME_MAP, ICON_NAMES };
+export { CATEGORY_ICON_MAP, ICON_GROUPS, ALL_ICON_MAP as ICON_MAP, ALL_ICON_NAME_MAP as ICON_NAME_MAP, ICON_NAMES };

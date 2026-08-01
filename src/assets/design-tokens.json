@@ -39,7 +39,9 @@
       "card": {
         "default": { "value": "#ffffff", "description": "卡片默认" },
         "hover": { "value": "#f8fafc", "description": "卡片悬停" },
-        "border": { "value": "rgba(0, 0, 0, 0.06)", "description": "卡片边框" }
+        "border": { "value": "rgba(0, 0, 0, 0.06)", "description": "卡片边框" },
+        "shadow": { "value": "0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06)", "description": "卡片阴影" },
+        "shadowHover": { "value": "0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04)", "description": "卡片悬停阴影" }
       },
       "text": {
         "primary": { "value": "#1a1f36", "description": "主文本" },
@@ -113,5 +115,17 @@
     "fast": { "value": "0.15s ease", "description": "快速过渡" },
     "normal": { "value": "0.3s cubic-bezier(0.4, 0, 0.2, 1)", "description": "正常过渡" },
     "slow": { "value": "0.5s ease", "description": "慢速过渡" }
+  },
+  "scrollbar": {
+    "dark": {
+      "track": { "value": "transparent", "description": "滚动条轨道（深色）" },
+      "thumb": { "value": "rgba(255, 255, 255, 0.12)", "description": "滚动条滑块（深色）" },
+      "thumbHover": { "value": "rgba(255, 255, 255, 0.2)", "description": "滚动条滑块悬停（深色）" }
+    },
+    "light": {
+      "track": { "value": "rgba(0, 0, 0, 0.04)", "description": "滚动条轨道（浅色）" },
+      "thumb": { "value": "rgba(0, 0, 0, 0.15)", "description": "滚动条滑块（浅色）" },
+      "thumbHover": { "value": "rgba(0, 0, 0, 0.25)", "description": "滚动条滑块悬停（浅色）" }
+    }
   }
 }
