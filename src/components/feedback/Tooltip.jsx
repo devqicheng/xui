@@ -1,12 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
+import PropTypes from 'prop-types';
 import './Tooltip.css';
 
-export default function Tooltip({
-  children,
-  content,
-  placement = 'top',
-  delay = 200,
-}) {
+const Tooltip = ({ children, content, placement = 'top', delay = 200 }) => {
   const [visible, setVisible] = useState(false);
   const timeoutRef = useRef(null);
 
@@ -47,4 +43,17 @@ export default function Tooltip({
       )}
     </div>
   );
-}
+};
+
+Tooltip.propTypes = {
+  /** 触发元素 */
+  children: PropTypes.node.isRequired,
+  /** 提示内容 */
+  content: PropTypes.node,
+  /** 显示位置 */
+  placement: PropTypes.oneOf(['top', 'bottom', 'left', 'right']),
+  /** 显示延迟（毫秒） */
+  delay: PropTypes.number,
+};
+
+export default Tooltip;

@@ -1,22 +1,48 @@
 // ============== 前端错误捕获上报系统 ==============
 
+// ============== Jitter 工具（宪章第七章：异步与非阻塞规范） ==============
+
+/**
+ * 睡眠 Promise
+ * @param {number} ms - 毫秒
+ */
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * 生成 [0, max] 范围内的随机数
+ * @param {number} max
+ */
+const random = (max) => Math.random() * max;
+
+/**
+ * 完全抖动（Full Jitter）- 在 [0, cap] 内随机
+ * @param {number} attempt - 重试次数
+ * @param {number} base - 基础延迟（默认 500ms）
+ * @param {number} cap - 上限（默认 8000ms）
+ */
+const backoffWithJitter = (attempt, base = 500, cap = 8000) => {
+  const exponentialDelay = Math.min(base * 2 ** attempt, cap);
+  return random(exponentialDelay);
+};
+
 // ============== 配置 ==============
 const DEFAULT_CONFIG = {
   // 上报 API（生产环境）
   apiEndpoint: '/api/errors/report',
-  
+
   // 开发环境本地日志目录
   devLogDir: './logs',
-  
+
   // 防爆配置
-  maxErrorsPerSession: 50,      // 单次会话最多上报50条
+  maxErrorsPerSession: 50, // 单次会话最多上报50条
   dedupeWindowMs: 24 * 60 * 60 * 1000, // 24小时内相同错误不重复上报
-  batchSize: 10,               // 批量上报阈值
-  batchTimeoutMs: 5000,        // 批量超时强制上报
-  
+  batchSize: 10, // 批量上报阈值
+  batchTimeoutMs: 5000, // 批量超时强制上报
+  batchTimeoutJitter: 1000, // 批量超时抖动范围（±1秒）
+
   // 是否启用
   enabled: true,
-  
+
   // 过滤规则（正则或字符串）
   ignorePatterns: [
     /ResizeObserver/i,
@@ -138,28 +164,37 @@ function logToDev(errorInfo) {
 let reportQueue = [];
 let batchTimer = null;
 
-async function sendToApi(errors) {
-  try {
-    const response = await fetch(DEFAULT_CONFIG.apiEndpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        errors,
-        appVersion: import.meta.env.VITE_APP_VERSION || '1.0.0',
-        buildTime: import.meta.env.VITE_BUILD_TIME || '',
-      }),
-    });
-    
-    if (!response.ok) {
-      console.warn('[ErrorReporter] API上报失败:', response.status);
+async function sendToApi(errors, retries = 3) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const response = await fetch(DEFAULT_CONFIG.apiEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          errors,
+          appVersion: import.meta.env.VITE_APP_VERSION || '1.0.0',
+          buildTime: import.meta.env.VITE_BUILD_TIME || '',
+        }),
+      });
+
+      if (!response.ok) {
+        console.warn('[ErrorReporter] API上报失败:', response.status);
+      }
+
+      return response.ok;
+    } catch (err) {
+      if (attempt < retries) {
+        // 指数退避 + 随机抖动（宪章第七章）
+        const jitterDelay = backoffWithJitter(attempt);
+        console.warn(`[ErrorReporter] 网络错误，${jitterDelay.toFixed(0)}ms 后重试...`);
+        await sleep(jitterDelay);
+      } else {
+        console.warn('[ErrorReporter] 上报失败，已达到最大重试次数');
+        return false;
+      }
     }
-    
-    return response.ok;
-  } catch (err) {
-    console.warn('[ErrorReporter] 网络错误:', err.message);
-    return false;
   }
 }
 
@@ -176,7 +211,9 @@ async function flushBatch() {
 
 function scheduleBatch() {
   clearTimeout(batchTimer);
-  batchTimer = setTimeout(flushBatch, DEFAULT_CONFIG.batchTimeoutMs);
+  // 添加抖动防止流量尖峰（宪章第七章）
+  const jitterDelay = DEFAULT_CONFIG.batchTimeoutMs + random(DEFAULT_CONFIG.batchTimeoutJitter);
+  batchTimer = setTimeout(flushBatch, jitterDelay);
 }
 
 // ============== 核心上报函数 ==============

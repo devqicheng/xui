@@ -1,18 +1,12 @@
+import PropTypes from 'prop-types';
+import Icon from '../common/Icon';
 import './Breadcrumb.css';
 
-export default function Breadcrumb({
-  items = [],
-  separator = '/',
-  maxItems = 5,
-  onClick,
-}) {
-  const displayItems = items.length > maxItems
-    ? [
-        ...items.slice(0, 1),
-        { label: '...', disabled: true },
-        ...items.slice(-(maxItems - 1)),
-      ]
-    : items;
+const Breadcrumb = ({ items = [], separator = '/', maxItems = 5, onClick }) => {
+  const displayItems =
+    items.length > maxItems
+      ? [...items.slice(0, 1), { label: '...', disabled: true }, ...items.slice(-(maxItems - 1))]
+      : items;
 
   return (
     <nav className="breadcrumb" aria-label="面包屑导航">
@@ -24,9 +18,7 @@ export default function Breadcrumb({
                 {typeof separator === 'string' ? (
                   separator
                 ) : (
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <polyline points="9 18 15 12 9 6"/>
-                  </svg>
+                  <Icon name="chevronRight" size={12} />
                 )}
               </span>
             )}
@@ -40,9 +32,7 @@ export default function Breadcrumb({
                 {item.label}
               </a>
             ) : (
-              <span
-                className={`breadcrumb-text ${item.disabled ? 'disabled' : ''}`}
-              >
+              <span className={`breadcrumb-text ${item.disabled ? 'disabled' : ''}`}>
                 {item.icon && <span className="breadcrumb-icon">{item.icon}</span>}
                 {item.label}
               </span>
@@ -52,4 +42,24 @@ export default function Breadcrumb({
       </ol>
     </nav>
   );
-}
+};
+
+Breadcrumb.propTypes = {
+  /** 面包屑项列表 */
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      label: PropTypes.node.isRequired,
+      href: PropTypes.string,
+      disabled: PropTypes.bool,
+      icon: PropTypes.node,
+    })
+  ),
+  /** 分隔符 */
+  separator: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
+  /** 最大显示数量 */
+  maxItems: PropTypes.number,
+  /** 点击回调 */
+  onClick: PropTypes.func,
+};
+
+export default Breadcrumb;

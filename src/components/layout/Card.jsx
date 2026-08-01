@@ -5,7 +5,9 @@
  * Radius: sm | md | lg | xl | none
  * clickable: enables hover effect
  */
-export default function Card({
+import PropTypes from 'prop-types';
+
+const Card = ({
   children,
   variant = 'default',
   padding,
@@ -13,7 +15,7 @@ export default function Card({
   clickable,
   className = '',
   ...props
-}) {
+}) => {
   const cls = [
     'card',
     `card-${variant}`,
@@ -21,7 +23,30 @@ export default function Card({
     radius ? `card-radius-${radius}` : '',
     clickable ? 'card-clickable' : '',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
-  return <div className={cls} {...props}>{children}</div>;
-}
+  return (
+    <div className={cls} {...props}>
+      {children}
+    </div>
+  );
+};
+
+Card.propTypes = {
+  /** 卡片内容 */
+  children: PropTypes.node,
+  /** 卡片样式变体 */
+  variant: PropTypes.oneOf(['default', 'elevated', 'outlined', 'glass']),
+  /** 内边距 */
+  padding: PropTypes.oneOf(['none', 'sm', 'md', 'lg', 'xl']),
+  /** 圆角大小 */
+  radius: PropTypes.oneOf(['sm', 'md', 'lg', 'xl', 'none']),
+  /** 可点击卡片 */
+  clickable: PropTypes.bool,
+  /** 自定义类名 */
+  className: PropTypes.string,
+};
+
+export default Card;

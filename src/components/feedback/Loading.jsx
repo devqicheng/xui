@@ -1,11 +1,7 @@
+import PropTypes from 'prop-types';
 import './Loading.css';
 
-export default function Loading({
-  size = 'md',
-  text,
-  overlay = false,
-  color,
-}) {
+const Loading = ({ size = 'md', text, overlay = false, color }) => {
   const style = color ? { '--loading-color': color } : {};
 
   if (size === 'fullscreen') {
@@ -48,4 +44,17 @@ export default function Loading({
       {text && <span className="loading-text">{text}</span>}
     </div>
   );
-}
+};
+
+Loading.propTypes = {
+  /** 加载动画尺寸 */
+  size: PropTypes.oneOf(['sm', 'md', 'lg', 'fullscreen']),
+  /** 加载文案 */
+  text: PropTypes.string,
+  /** 遮罩层模式 */
+  overlay: PropTypes.bool,
+  /** 自定义颜色 */
+  color: PropTypes.string,
+};
+
+export default Loading;

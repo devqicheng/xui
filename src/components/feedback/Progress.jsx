@@ -8,7 +8,9 @@
  * label: show percentage label
  * color: override color (inline style)
  */
-export default function Progress({
+import PropTypes from 'prop-types';
+
+const Progress = ({
   value = 0,
   max = 100,
   type = 'bar',
@@ -19,7 +21,7 @@ export default function Progress({
   label,
   color,
   className = '',
-}) {
+}) => {
   const pct = Math.min(100, Math.max(0, (value / max) * 100));
 
   // --- Circular ---
@@ -32,7 +34,6 @@ export default function Progress({
     const circ = 2 * Math.PI * r;
     const offset = circ * (1 - pct / 100);
 
-    // color takes precedence; for 'default' variant, use accent
     const fillColor = color || (variant === 'default' ? 'var(--accent)' : `var(--${variant})`);
 
     return (
@@ -41,38 +42,29 @@ export default function Progress({
         style={{ width: s, height: s }}
       >
         <svg width={s} height={s} style={{ transform: 'rotate(-90deg)' }}>
-          <circle
-            className="progress-circle-track"
-            cx={s / 2} cy={s / 2} r={r}
-            strokeWidth={stroke}
-          />
+          <circle className="progress-circle-track" cx={s / 2} cy={s / 2} r={r} strokeWidth={stroke} />
           <circle
             className="progress-circle-fill"
-            cx={s / 2} cy={s / 2} r={r}
+            cx={s / 2}
+            cy={s / 2}
+            r={r}
             stroke={fillColor}
             strokeWidth={stroke}
             strokeDasharray={circ}
             strokeDashoffset={offset}
           />
         </svg>
-        {label && (
-          <span className="progress-circle-text">{Math.round(pct)}%</span>
-        )}
+        {label && <span className="progress-circle-text">{Math.round(pct)}%</span>}
       </div>
     );
   }
 
   // --- Bar ---
-  const trackCls = [
-    'progress-track',
-    radius ? `progress-radius-${radius}` : '',
-  ].filter(Boolean).join(' ');
+  const trackCls = ['progress-track', radius ? `progress-radius-${radius}` : ''].filter(Boolean).join(' ');
 
-  const fillCls = [
-    'progress-fill',
-    `progress-fill-${variant}`,
-    striped ? 'progress-striped' : '',
-  ].filter(Boolean).join(' ');
+  const fillCls = ['progress-fill', `progress-fill-${variant}`, striped ? 'progress-striped' : '']
+    .filter(Boolean)
+    .join(' ');
 
   const fillStyle = {
     width: `${pct}%`,
@@ -92,4 +84,29 @@ export default function Progress({
       </div>
     </div>
   );
-}
+};
+
+Progress.propTypes = {
+  /** 当前进度值 */
+  value: PropTypes.number,
+  /** 最大值 */
+  max: PropTypes.number,
+  /** 进度条类型 */
+  type: PropTypes.oneOf(['bar', 'circular']),
+  /** 颜色变体 */
+  variant: PropTypes.oneOf(['default', 'gradient', 'success', 'warning', 'danger']),
+  /** 尺寸 */
+  size: PropTypes.oneOf(['sm', 'md', 'lg']),
+  /** 圆角样式 */
+  radius: PropTypes.oneOf(['sm', 'md', 'pill']),
+  /** 条纹动画 */
+  striped: PropTypes.bool,
+  /** 显示百分比标签 */
+  label: PropTypes.bool,
+  /** 自定义颜色（覆盖 variant） */
+  color: PropTypes.string,
+  /** 自定义类名 */
+  className: PropTypes.string,
+};
+
+export default Progress;

@@ -1,17 +1,9 @@
+import PropTypes from 'prop-types';
+import Icon from '../common/Icon';
 import './Avatar.css';
 
-export default function Avatar({
-  src,
-  alt = '',
-  name,
-  size = 'md',
-  shape = 'circle',
-  status,
-  badge,
-}) {
-  const initials = name
-    ? name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()
-    : '';
+const Avatar = ({ src, alt = '', name, size = 'md', shape = 'circle', status, badge }) => {
+  const initials = name ? name.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase() : '';
 
   return (
     <div className={`avatar avatar-${size} avatar-${shape}`}>
@@ -19,26 +11,36 @@ export default function Avatar({
         <img src={src} alt={alt || name || '头像'} className="avatar-img" />
       ) : (
         <div className="avatar-fallback">
-          {initials || <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>}
+          {initials || <Icon name="user" size={16} />}
         </div>
       )}
 
-      {status && (
-        <span className={`avatar-status avatar-status-${status}`} />
-      )}
+      {status && <span className={`avatar-status avatar-status-${status}`} />}
 
-      {badge !== undefined && (
-        <span className="avatar-badge">{badge}</span>
-      )}
+      {badge !== undefined && <span className="avatar-badge">{badge}</span>}
     </div>
   );
-}
+};
+
+Avatar.propTypes = {
+  /** 头像图片地址 */
+  src: PropTypes.string,
+  /** 图片 alt 文本 */
+  alt: PropTypes.string,
+  /** 显示的首字母姓名 */
+  name: PropTypes.string,
+  /** 头像尺寸 */
+  size: PropTypes.oneOf(['xs', 'sm', 'md', 'lg', 'xl']),
+  /** 形状 */
+  shape: PropTypes.oneOf(['circle', 'square', 'rounded']),
+  /** 状态指示器 */
+  status: PropTypes.oneOf(['online', 'offline', 'busy', 'away']),
+  /** 徽章内容 */
+  badge: PropTypes.node,
+};
 
 // Avatar Group
-export function AvatarGroup({ children, max = 4, size = 'md' }) {
+const AvatarGroup = ({ children, max = 4, size = 'md' }) => {
   const childArray = Array.isArray(children) ? children : [children];
   const visible = childArray.slice(0, max);
   const remaining = childArray.length - max;
@@ -57,4 +59,16 @@ export function AvatarGroup({ children, max = 4, size = 'md' }) {
       )}
     </div>
   );
-}
+};
+
+AvatarGroup.propTypes = {
+  /** 子头像列表 */
+  children: PropTypes.node,
+  /** 最大显示数量 */
+  max: PropTypes.number,
+  /** 头像尺寸 */
+  size: PropTypes.oneOf(['xs', 'sm', 'md', 'lg', 'xl']),
+};
+
+export default Avatar;
+export { AvatarGroup };

@@ -6,3 +6,4 @@
 # 开发环境日志
 /logs
 *.log
+.pnpm-store

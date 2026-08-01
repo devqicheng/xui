@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import Navbar from '../components/common/Navbar';
 import Icon from '../components/common/Icon';
-import { ICON_NAMES } from '../components/common/Icon';
 import './Design.css';
 
 // 设计页导航配置
@@ -38,18 +37,123 @@ const TEXT_PALETTES = [
   { name: 'Muted', key: '--muted', dark: '#8b97ad', light: '#8492a6' },
 ];
 
-// 图标分类
+// 图标分类 - Tab 结构
 const ICON_CATEGORIES = [
-  { name: '基础', icons: ['home', 'user', 'users', 'settings', 'bell', 'mail', 'calendar', 'clock'] },
-  { name: '操作', icons: ['plus', 'minus', 'edit', 'trash', 'download', 'upload', 'copy', 'save'] },
-  { name: '导航', icons: ['chevronDown', 'chevronLeft', 'chevronRight', 'arrowRight', 'arrowLeft', 'arrowUp', 'arrowDown', 'menu'] },
-  { name: '状态', icons: ['check', 'x', 'checkCircle', 'xCircle', 'alert', 'alertCircle', 'info', 'help'] },
-  { name: '文件', icons: ['file', 'folder', 'image', 'video', 'music', 'link', 'external', 'tag'] },
-  { name: '数据', icons: ['barChart', 'pieChart', 'trendingUp', 'trendingDown', 'activity', 'database', 'server', 'cloud'] },
-  { name: '媒体', icons: ['search', 'eye', 'eyeOff', 'lock', 'unlock', 'filter', 'grid', 'list'] },
-  { name: '品牌', icons: ['star', 'heart', 'zap', 'shield', 'package', 'box', 'layers', 'code'] },
-  { name: '其他', icons: ['dollar', 'creditCard', 'share', 'bookmark', 'send', 'sun', 'moon', 'refresh'] },
+  { id: 'basic', name: '基础', icon: 'home' },
+  { id: 'action', name: '操作', icon: 'zap' },
+  { id: 'navigation', name: '导航', icon: 'arrowRight' },
+  { id: 'status', name: '状态', icon: 'check' },
+  { id: 'file', name: '文件', icon: 'file' },
+  { id: 'chart', name: '数据', icon: 'barChart' },
+  { id: 'media', name: '媒体', icon: 'eye' },
+  { id: 'brand', name: '品牌', icon: 'star' },
+  { id: 'other', name: '其他', icon: 'dollar' },
 ];
+
+// 各分类图标
+const ICON_MAP = {
+  basic: ['home', 'user', 'users', 'settings', 'bell', 'mail', 'calendar', 'clock'],
+  action: ['plus', 'minus', 'edit', 'trash', 'download', 'upload', 'copy', 'save', 'external', 'refresh', 'share'],
+  navigation: ['chevronDown', 'chevronLeft', 'chevronRight', 'chevronUp', 'arrowRight', 'arrowLeft', 'arrowUp', 'arrowDown', 'menu', 'external'],
+  status: ['check', 'alert', 'checkCircle', 'xCircle', 'info', 'help', 'warning'],
+  file: ['file', 'folder', 'image', 'video', 'music', 'link', 'tag', 'bookmark'],
+  chart: ['barChart', 'pieChart', 'trendingUp', 'trendingDown', 'activity', 'database', 'server', 'cloud'],
+  media: ['search', 'eye', 'eyeOff', 'lock', 'unlock', 'filter', 'grid', 'list', 'volume', 'message'],
+  brand: ['star', 'heart', 'zap', 'shield', 'package', 'box', 'layers', 'code', 'palette', 'timer'],
+  other: ['dollar', 'creditCard', 'send', 'sun', 'moon'],
+};
+
+// 单个图标卡片组件（懒加载）
+function IconCard({ name, onCopy, visible }) {
+  const cardRef = useRef(null);
+
+  if (!visible) {
+    return <div ref={cardRef} className="icon-card-skeleton" />;
+  }
+
+  return (
+    <button
+      ref={cardRef}
+      className="icon-card"
+      onClick={() => onCopy(`<Icon name="${name}" />`)}
+      title={`<Icon name="${name}" />`}
+    >
+      <div className="icon-preview">
+        <Icon name={name} size={24} />
+      </div>
+      <span className="icon-name">{name}</span>
+    </button>
+  );
+}
+
+// 图标瀑布流组件
+function IconMasonry({ icons, onCopy }) {
+  const [visibleCount, setVisibleCount] = useState(20);
+  const [visibleIcons, setVisibleIcons] = useState(new Set());
+  const loadMoreRef = useRef(null);
+  const loadedRef = useRef(new Set());
+
+  // IntersectionObserver 监听加载更多触发器
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setVisibleCount(prev => Math.min(prev + 20, icons.length));
+        }
+      },
+      { rootMargin: '200px' }
+    );
+
+    if (loadMoreRef.current) {
+      observer.observe(loadMoreRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [icons.length]);
+
+  // 瀑布流懒加载 - 每个图标进入视口才显示
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const name = entry.target.dataset.icon;
+            loadedRef.current.add(name);
+            setVisibleIcons(prev => new Set([...prev, name]));
+          }
+        });
+      },
+      { rootMargin: '100px', threshold: 0.1 }
+    );
+
+    const cards = document.querySelectorAll('.icon-card[data-icon]');
+    cards.forEach(card => observer.observe(card));
+
+    return () => observer.disconnect();
+  }, [icons, visibleCount]);
+
+  const displayIcons = useMemo(() => icons.slice(0, visibleCount), [icons, visibleCount]);
+
+  return (
+    <>
+      <div className="icon-masonry">
+        {displayIcons.map(name => (
+          <IconCard
+            key={name}
+            name={name}
+            onCopy={onCopy}
+            visible={loadedRef.current.has(name)}
+          />
+        ))}
+      </div>
+      {visibleCount < icons.length && (
+        <div ref={loadMoreRef} className="icon-load-more">
+          <span>加载更多...</span>
+        </div>
+      )}
+    </>
+  );
+}
 
 // 颜色转换
 function hexToRgb(hex) {
@@ -72,6 +176,7 @@ export default function Design() {
   const [activeSection, setActiveSection] = useState('colors');
   const [theme, setTheme] = useState('dark');
   const [iconSearch, setIconSearch] = useState('');
+  const [activeIconTab, setActiveIconTab] = useState('basic');
   const [toast, setToast] = useState({ visible: false, message: '' });
 
   const showToast = (message) => {
@@ -105,12 +210,16 @@ export default function Design() {
     return () => observer.disconnect();
   }, []);
 
-  const filteredCategories = ICON_CATEGORIES.map(cat => ({
-    ...cat,
-    icons: cat.icons.filter(name =>
-      name.toLowerCase().includes(iconSearch.toLowerCase())
-    )
-  })).filter(cat => cat.icons.length > 0);
+  // 获取当前 Tab 的图标列表
+  const currentIcons = useMemo(() => {
+    let icons = ICON_MAP[activeIconTab] || [];
+    if (iconSearch) {
+      icons = icons.filter(name =>
+        name.toLowerCase().includes(iconSearch.toLowerCase())
+      );
+    }
+    return icons;
+  }, [activeIconTab, iconSearch]);
 
   return (
     <div className="demo-page">
@@ -124,10 +233,7 @@ export default function Design() {
             {DESIGN_CATEGORIES.map(cat => (
               <div key={cat.id} className="demo-sidebar-category">
                 <div className="demo-sidebar-cat-title">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    {cat.id === 'colors' && <><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.555C21.965 6.012 17.461 2 12 2z"/></>}
-                    {cat.id === 'icons' && <><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></>}
-                  </svg>
+                  <Icon name={cat.id === 'colors' ? 'palette' : 'grid'} size={14} />
                   {cat.title}
                 </div>
                 {cat.sections.map(sectionId => {
@@ -269,33 +375,32 @@ export default function Design() {
               </div>
             </div>
 
-            {filteredCategories.map(cat => (
-              <div key={cat.name} className="icon-category">
-                <h3>{cat.name}</h3>
-                <div className="icon-grid">
-                  {cat.icons.map(name => (
-                    <button
-                      key={name}
-                      className="icon-card"
-                      onClick={() => handleCopy(`<Icon name="${name}" />`)}
-                      title={`<Icon name="${name}" />`}
-                    >
-                      <div className="icon-preview">
-                        <Icon name={name} size={24} />
-                      </div>
-                      <span className="icon-name">{name}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
+            {/* Tab 切换 */}
+            <div className="icon-tabs">
+              {ICON_CATEGORIES.map(tab => (
+                <button
+                  key={tab.id}
+                  className={`icon-tab ${activeIconTab === tab.id ? 'active' : ''}`}
+                  onClick={() => setActiveIconTab(tab.id)}
+                >
+                  <Icon name={tab.icon} size={16} />
+                  <span>{tab.name}</span>
+                  <span className="icon-tab-count">{ICON_MAP[tab.id]?.length || 0}</span>
+                </button>
+              ))}
+            </div>
 
-            {filteredCategories.length === 0 && (
-              <div className="icon-empty">
-                <Icon name="search" size={40} />
-                <p>没有找到匹配的图标</p>
-              </div>
-            )}
+            {/* Tab 内容 */}
+            <div className="icon-tab-content">
+              {currentIcons.length > 0 ? (
+                <IconMasonry icons={currentIcons} onCopy={handleCopy} />
+              ) : (
+                <div className="icon-empty">
+                  <Icon name="search" size={40} />
+                  <p>没有找到匹配的图标</p>
+                </div>
+              )}
+            </div>
           </section>
         </main>
 

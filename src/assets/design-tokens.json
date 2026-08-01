@@ -1,0 +1,117 @@
+{
+  "$schema": "https://design-tokens.schema",
+  "colors": {
+    "dark": {
+      "bg": {
+        "primary": { "value": "#070b16", "description": "主背景" },
+        "secondary": { "value": "#0d1324", "description": "次级背景" },
+        "tertiary": { "value": "#111827", "description": "三级背景" },
+        "quaternary": { "value": "#1a2332", "description": "四级背景" }
+      },
+      "card": {
+        "default": { "value": "rgba(255, 255, 255, 0.04)", "description": "卡片默认" },
+        "hover": { "value": "rgba(255, 255, 255, 0.07)", "description": "卡片悬停" },
+        "border": { "value": "rgba(255, 255, 255, 0.08)", "description": "卡片边框" }
+      },
+      "text": {
+        "primary": { "value": "#e7ecf5", "description": "主文本" },
+        "secondary": { "value": "#b8c4d8", "description": "次级文本" },
+        "muted": { "value": "#8b97ad", "description": "弱化文本" }
+      },
+      "accent": {
+        "primary": { "value": "#22d3ee", "description": "主强调色" },
+        "secondary": { "value": "#7c5cff", "description": "次强调色" },
+        "tertiary": { "value": "#f59e0b", "description": "第三强调色" }
+      },
+      "semantic": {
+        "success": { "value": "#34d399", "description": "成功" },
+        "danger": { "value": "#f87171", "description": "危险" },
+        "warning": { "value": "#fbbf24", "description": "警告" }
+      }
+    },
+    "light": {
+      "bg": {
+        "primary": { "value": "#f5f7fa", "description": "主背景" },
+        "secondary": { "value": "#ffffff", "description": "次级背景" },
+        "tertiary": { "value": "#eef1f5", "description": "三级背景" },
+        "quaternary": { "value": "#e2e6ec", "description": "四级背景" }
+      },
+      "card": {
+        "default": { "value": "#ffffff", "description": "卡片默认" },
+        "hover": { "value": "#f8fafc", "description": "卡片悬停" },
+        "border": { "value": "rgba(0, 0, 0, 0.06)", "description": "卡片边框" }
+      },
+      "text": {
+        "primary": { "value": "#1a1f36", "description": "主文本" },
+        "secondary": { "value": "#4a5568", "description": "次级文本" },
+        "muted": { "value": "#8492a6", "description": "弱化文本" }
+      },
+      "accent": {
+        "primary": { "value": "#2563eb", "description": "主强调色" },
+        "secondary": { "value": "#7c3aed", "description": "次强调色" },
+        "light": { "value": "rgba(37, 99, 235, 0.08)", "description": "强调色浅色" }
+      },
+      "semantic": {
+        "success": { "value": "#059669", "description": "成功" },
+        "successLight": { "value": "rgba(5, 150, 105, 0.08)", "description": "成功浅色" },
+        "danger": { "value": "#dc2626", "description": "危险" },
+        "dangerLight": { "value": "rgba(220, 38, 38, 0.08)", "description": "危险浅色" },
+        "warning": { "value": "#d97706", "description": "警告" },
+        "warningLight": { "value": "rgba(217, 119, 6, 0.08)", "description": "警告浅色" }
+      }
+    }
+  },
+  "spacing": {
+    "xs": { "value": "4px", "description": "极小间距" },
+    "sm": { "value": "8px", "description": "小间距" },
+    "md": { "value": "12px", "description": "中等间距" },
+    "lg": { "value": "16px", "description": "大间距" },
+    "xl": { "value": "24px", "description": "特大间距" },
+    "2xl": { "value": "32px", "description": "双倍大间距" },
+    "3xl": { "value": "48px", "description": "三倍大间距" }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": { "value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif", "description": "无衬线字体" }
+    },
+    "fontSize": {
+      "xs": { "value": "11px", "description": "极小字号" },
+      "sm": { "value": "13px", "description": "小字号" },
+      "base": { "value": "14px", "description": "基础字号" },
+      "lg": { "value": "16px", "description": "大字号" },
+      "xl": { "value": "18px", "description": "特大字号" },
+      "2xl": { "value": "26px", "description": "双倍大字号" }
+    },
+    "fontWeight": {
+      "normal": { "value": "400", "description": "正常" },
+      "medium": { "value": "500", "description": "中等" },
+      "semibold": { "value": "600", "description": "半粗" },
+      "bold": { "value": "700", "description": "粗体" }
+    }
+  },
+  "shadows": {
+    "dark": {
+      "sm": { "value": "0 1px 2px rgba(0, 0, 0, 0.3)", "description": "小阴影" },
+      "md": { "value": "0 4px 12px rgba(0, 0, 0, 0.4)", "description": "中阴影" },
+      "lg": { "value": "0 8px 24px rgba(0, 0, 0, 0.5)", "description": "大阴影" }
+    },
+    "light": {
+      "sm": { "value": "0 1px 2px rgba(0, 0, 0, 0.05)", "description": "小阴影" },
+      "md": { "value": "0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.03)", "description": "中阴影" },
+      "lg": { "value": "0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04)", "description": "大阴影" },
+      "xl": { "value": "0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04)", "description": "特大阴影" }
+    }
+  },
+  "radius": {
+    "sm": { "value": "6px", "description": "小圆角" },
+    "md": { "value": "10px", "description": "中圆角" },
+    "lg": { "value": "16px", "description": "大圆角" },
+    "xl": { "value": "24px", "description": "特大圆角" },
+    "pill": { "value": "999px", "description": "药丸形圆角" }
+  },
+  "transitions": {
+    "fast": { "value": "0.15s ease", "description": "快速过渡" },
+    "normal": { "value": "0.3s cubic-bezier(0.4, 0, 0.2, 1)", "description": "正常过渡" },
+    "slow": { "value": "0.5s ease", "description": "慢速过渡" }
+  }
+}

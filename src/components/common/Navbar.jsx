@@ -1,21 +1,26 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import Icon from './Icon';
 import './Navbar.css';
 
-export default function Navbar() {
+const Navbar = () => {
   const [isDark, setIsDark] = useState(() => {
     try {
       const raw = localStorage.getItem('wmsui-theme');
       if (raw) return raw === 'dark';
       return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    } catch { return false; }
+    } catch {
+      return false;
+    }
   });
   const location = useLocation();
 
   const toggleTheme = () => {
     const next = !isDark;
     setIsDark(next);
-    try { localStorage.setItem('wmsui-theme', next ? 'dark' : 'light'); } catch {}
+    try {
+      localStorage.setItem('wmsui-theme', next ? 'dark' : 'light');
+    } catch {}
     const html = document.documentElement;
     html.classList.remove('theme-light', 'theme-dark');
     if (next) html.classList.add('theme-dark');
@@ -39,7 +44,17 @@ export default function Navbar() {
                   </linearGradient>
                 </defs>
                 <rect width="32" height="32" rx="6" fill="#070b16" />
-                <text x="16" y="23" fontFamily="system-ui,-apple-system,sans-serif" fontSize="18" fontWeight="700" fill="url(#g)" textAnchor="middle">X</text>
+                <text
+                  x="16"
+                  y="23"
+                  fontFamily="system-ui,-apple-system,sans-serif"
+                  fontSize="18"
+                  fontWeight="700"
+                  fill="url(#g)"
+                  textAnchor="middle"
+                >
+                  X
+                </text>
               </svg>
             </div>
             <div>
@@ -55,57 +70,27 @@ export default function Navbar() {
         {/* Group 3 - 右对齐：导航链接 + 主题切换 */}
         <div className="navbar-group navbar-group--right">
           <div className="navbar-links">
-            <Link
-              className={`navbar-link ${isActive('/') ? 'active' : ''}`}
-              to="/"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                <polyline points="9 22 9 12 15 12 15 22" />
-              </svg>
+            <Link className={`navbar-link ${isActive('/') ? 'active' : ''}`} to="/">
+              <Icon name="home" size={12} />
               首页
             </Link>
-            <Link
-              className={`navbar-link ${isActive('/coms') ? 'active' : ''}`}
-              to="/coms"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
-              </svg>
+            <Link className={`navbar-link ${isActive('/coms') ? 'active' : ''}`} to="/coms">
+              <Icon name="grid" size={12} />
               组件
             </Link>
-            <Link
-              className={`navbar-link ${isActive('/design') ? 'active' : ''}`}
-              to="/design"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="13.5" cy="6.5" r=".5" />
-                <circle cx="17.5" cy="10.5" r=".5" />
-                <circle cx="8.5" cy="7.5" r=".5" />
-                <circle cx="6.5" cy="12.5" r=".5" />
-                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.555C21.965 6.012 17.461 2 12 2z" />
-              </svg>
+            <Link className={`navbar-link ${isActive('/design') ? 'active' : ''}`} to="/design">
+              <Icon name="palette" size={12} />
               设计
             </Link>
           </div>
 
           <button className="navbar-theme" onClick={toggleTheme} title="切换主题">
-            {isDark ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
-            )}
+            {isDark ? <Icon name="moon" size={16} /> : <Icon name="sun" size={16} />}
           </button>
         </div>
       </div>
     </nav>
   );
-}
+};
+
+export default Navbar;

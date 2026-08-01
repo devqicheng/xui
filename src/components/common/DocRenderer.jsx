@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
 import { marked } from 'marked';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-jsx';
@@ -17,21 +18,18 @@ marked.setOptions({
 function createRenderer() {
   const renderer = new marked.Renderer();
 
-  // 代码块渲染
-  renderer.code = function(code, language) {
+  renderer.code = function (code, language) {
     const lang = language || 'jsx';
     const grammar = Prism.languages[lang] || Prism.languages.jsx;
     const highlighted = Prism.highlight(code, grammar, lang);
     return `<pre class="doc-code-block"><code class="language-${lang}">${highlighted}</code></pre>`;
   };
 
-  // 行内代码
-  renderer.codespan = function(code) {
+  renderer.codespan = function (code) {
     return `<code class="doc-inline-code">${code}</code>`;
   };
 
-  // 表格
-  renderer.table = function(header, body) {
+  renderer.table = function (header, body) {
     return `<div class="doc-table-wrapper"><table class="doc-table"><thead>${header}</thead><tbody>${body}</tbody></table></div>`;
   };
 
@@ -54,7 +52,7 @@ export function parseTableOfContents(markdown) {
 }
 
 // MD 渲染组件
-export default function DocRenderer({ content, className = '' }) {
+const DocRenderer = ({ content, className = '' }) => {
   const [html, setHtml] = useState('');
 
   useEffect(() => {
@@ -64,13 +62,17 @@ export default function DocRenderer({ content, className = '' }) {
     }
   }, [content]);
 
-  return (
-    <div
-      className={`doc-content ${className}`}
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
-}
+  return <div className={`doc-content ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
+};
+
+DocRenderer.propTypes = {
+  /** Markdown 内容 */
+  content: PropTypes.string,
+  /** 自定义类名 */
+  className: PropTypes.string,
+};
+
+export default DocRenderer;
 
 // 代码块样式
 export const docStyles = `

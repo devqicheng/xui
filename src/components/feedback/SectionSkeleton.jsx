@@ -1,6 +1,7 @@
+import PropTypes from 'prop-types';
 import './SectionSkeleton.css';
 
-export default function SectionSkeleton({ title }) {
+const SectionSkeleton = ({ title }) => {
   return (
     <div className="demo-section">
       <div className="demo-section-title">{title}</div>
@@ -48,4 +49,11 @@ export default function SectionSkeleton({ title }) {
       </div>
     </div>
   );
-}
+};
+
+SectionSkeleton.propTypes = {
+  /** 区域标题 */
+  title: PropTypes.string,
+};
+
+export default SectionSkeleton;
